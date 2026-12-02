@@ -1,3 +1,4 @@
+// Magical Night: animated scene for my sister's wedding anniversary
 #include<SFML/Graphics.hpp>//include SFML/Graphics
 #include<iostream>
 #include<cstddef>
