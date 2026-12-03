@@ -6,6 +6,12 @@
 sf::VertexArray Mountain(sf::PrimitiveType::Triangles, 9); 
 sf::VertexArray GanzBerg(sf::PrimitiveType::Triangles, 27);
 sf::VertexArray MountainRange(sf::PrimitiveType::TriangleStrip, 24);
+sf::CircleShape Circle(float radius, int points, sf::Vector2f position, sf::Color color) {
+	sf::CircleShape circle(radius, points);
+	circle.setPosition(position);
+	circle.setFillColor(color);
+	return circle;
+}
 int main() {
 	sf::RenderWindow window
 	(
@@ -25,6 +31,9 @@ int main() {
 
 	sceneSprite.setScale({ 2.f, 2.f });
 	scene.setSmooth(false);
+
+	sf::CircleShape BlossomEins = Circle(50.f, 33, { 150.f,10.f }, sf::Color(240, 25, 54));
+
 	
 	for (std::size_t j = 0; j < GanzBerg.getVertexCount(); j++) {
 		float xvertexoffset = static_cast<float>(j / 3) * 60.f;
@@ -286,6 +295,7 @@ int main() {
 		scene.draw(branchRight);
 
 		scene.draw(BlossomGeneral);
+		scene.draw(BlossomEins);
 		scene.draw(BlossomOne);
 		scene.draw(BlossomTwo);
 		scene.draw(BlossomTree);
