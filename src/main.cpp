@@ -53,10 +53,12 @@ int main() {
 	
 	//Create Moon
 	sf::CircleShape moon = CreateCircle(17.5f, 100, { 420.f, 30.f }, sf::Color(225, 240, 190));
+	BlossomShapes.push_back(moon);
 
 
 	//Create Halb Moon
 	sf::CircleShape halbmoon = CreateCircle(17.5f, 100, { 430.f, 25.f }, sf::Color(15, 20, 45));
+	BlossomShapes.push_back(halbmoon);
 
 
 	//Create Ground
@@ -190,15 +192,13 @@ int main() {
 	sf::RectangleShape treeTrunk({ 12.f, 65.f });
 	treeTrunk.setPosition({ 120.f, 145.f });
 	treeTrunk.setFillColor(sf::Color(75, 48, 55));
-
-	//Create Blossom
+	
 	//sf::CircleShape BlossomGeneral(35.5f, 100);
 	//BlossomGeneral.setPosition({ 88.f,100.f });
 	//BlossomGeneral.setFillColor(sf::Color(225, 100, 155));
-
+	//Create Blossom
 	sf::CircleShape BlossomGeneral = CreateCircle(35.5f, 100, {88.f , 100.f}, sf::Color(225, 100, 155));
 	BlossomShapes.push_back(BlossomGeneral);
-
 	//sf::CircleShape BlossomOne(22.5f, 100);
 	//BlossomOne.setFillColor(sf::Color(190, 75, 125));
 	//BlossomOne.setPosition({ 82.5f, 90.f });
@@ -211,7 +211,6 @@ int main() {
 
 	sf::CircleShape BlossomTwo = CreateCircle(22.5f, 100, { 125.f, 90.f }, sf::Color(190, 75, 125));
 	BlossomShapes.push_back(BlossomTwo);
-
 	//sf::CircleShape BlossomTree(22.5f, 100);
 	//BlossomTree.setFillColor(sf::Color(190, 75, 125));
 	//BlossomTree.setPosition({ 80.f, 135.f });
@@ -224,28 +223,24 @@ int main() {
 
 	sf::CircleShape BlossomFear = CreateCircle(22.5f, 100, { 125.f, 135.f }, sf::Color(190, 75, 125));
 	BlossomShapes.push_back(BlossomFear);
-
 	//sf::CircleShape SmallBlossomOne(12.5f, 100);
 	//SmallBlossomOne.setFillColor(sf::Color(250, 175, 205));
 	//SmallBlossomOne.setPosition({ 75.f, 120.f });
 
 	sf::CircleShape SmallBlossomOne = CreateCircle(12.5f, 100, { 75.f,120.f }, sf::Color(250, 175, 205));
 	BlossomShapes.push_back(SmallBlossomOne);
-
 	//sf::CircleShape SmallBlossomTwo(12.5f, 100);
 	//SmallBlossomTwo.setFillColor(sf::Color(250, 175, 205));
 	//SmallBlossomTwo.setPosition({ 150.f, 122.5f });
+
 	sf::CircleShape SmallBlossomTwo = CreateCircle(12.5f, 100, { 150.f,122.5f }, sf::Color(250, 175, 205));
 	BlossomShapes.push_back(SmallBlossomTwo);
-
 	//sf::CircleShape SmallBlossomTree(12.5f, 100);
 	//SmallBlossomTree.setFillColor(sf::Color(250, 175, 205));
 	//SmallBlossomTree.setPosition({ 114.f, 87.5f });
 
 	sf::CircleShape SmallBlossomTree = CreateCircle(12.5f, 100, { 114.f, 87.5f }, sf::Color(250, 175, 205));
 	BlossomShapes.push_back(SmallBlossomTree);
-
-
 	//sf::CircleShape BlossomLightOne(9.f, 100);
 	//BlossomLightOne.setPosition({ 92.5f, 97.5f });
 	//BlossomLightOne.setFillColor(sf::Color(250, 175, 205));
@@ -258,6 +253,7 @@ int main() {
 
 	sf::CircleShape	BlossomLightTwo = CreateCircle(9.f, 100, { 140.f, 122.5f }, sf::Color(255, 215, 230));
 	BlossomShapes.push_back(BlossomLightTwo);
+
 	sf::RectangleShape branchLeft({ 6.f, 42.5f });
 	branchLeft.setOrigin({ 6.f, 85.f });
 	branchLeft.setPosition({ 126.f, 195.f });
@@ -271,10 +267,11 @@ int main() {
 	branchRight.setRotation(sf::degrees(-35.f));
 	branchRight.setFillColor(sf::Color(95, 55, 65));
 
-
+	std::cout << BlossomShapes.size() << std::endl;
 	while (window.isOpen()) {
 		while (const std::optional event = window.pollEvent())
 		{
+			
 			if (event->is<sf::Event::Closed>())
 			{
 				window.close();
@@ -301,8 +298,6 @@ int main() {
 
 		scene.draw(GanzBerg);
 		
-		scene.draw(moon);
-		scene.draw(halbmoon);
 
 		//scene.draw(backhill);
 		//scene.draw(Mountain);
@@ -312,22 +307,14 @@ int main() {
 		scene.draw(treeTrunk);
 		scene.draw(branchLeft);
 		scene.draw(branchRight);
-		for (const auto& blossoms : BlossomShapes)
+		int i = 0;
+		for (const auto& blossom : BlossomShapes)
 		{
-			scene.draw(blossoms);
+			scene.draw(blossom);
+			
+			
 		}
-		//scene.draw(BlossomGeneral);
-		//scene.draw(BlossomOne);
-		//scene.draw(BlossomTwo);
-		//scene.draw(BlossomTree);
-		//scene.draw(BlossomFear);
 
-		//scene.draw(SmallBlossomOne);
-		//scene.draw(SmallBlossomTwo);
-		//scene.draw(SmallBlossomTree);
-
-		scene.draw(BlossomLightOne);
-		scene.draw(BlossomLightTwo);
 		scene.display();
 		window.clear();
 		window.draw(sceneSprite);
