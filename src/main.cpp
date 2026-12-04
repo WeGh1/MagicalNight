@@ -32,8 +32,6 @@ int main() {
 	sceneSprite.setScale({ 2.f, 2.f });
 	scene.setSmooth(false);
 
-	sf::CircleShape BlossomEins = Circle(50.f, 33, { 150.f,10.f }, sf::Color(240, 25, 54));
-
 	
 	for (std::size_t j = 0; j < GanzBerg.getVertexCount(); j++) {
 		float xvertexoffset = static_cast<float>(j / 3) * 60.f;
@@ -51,14 +49,12 @@ int main() {
 	}
 	
 	//Create Moon
-	sf::CircleShape moon(17.5f);
-	moon.setPosition({ 420.f, 30.f });
-	moon.setFillColor(sf::Color(225, 240, 190));
+	sf::CircleShape moon = Circle(17.5f, 100, { 420.f, 30.f }, sf::Color(225, 240, 190));
+
 
 	//Create Halb Moon
-	sf::CircleShape halbmoon(17.5f);
-	halbmoon.setPosition({ 430.f, 25.f });
-	halbmoon.setFillColor(sf::Color(15, 20, 45));
+	sf::CircleShape halbmoon = Circle(17.5f, 100, { 430.f, 25.f }, sf::Color(15, 20, 45));
+
 
 	//Create Ground
 	sf::RectangleShape 
@@ -193,54 +189,73 @@ int main() {
 	treeTrunk.setFillColor(sf::Color(75, 48, 55));
 
 	//Create Blossom
-	sf::CircleShape BlossomGeneral(35.5f, 100);
-	BlossomGeneral.setPosition({ 88.f,100.f });
-	BlossomGeneral.setFillColor(sf::Color(225, 100, 155));
+	//sf::CircleShape BlossomGeneral(35.5f, 100);
+	//BlossomGeneral.setPosition({ 88.f,100.f });
+	//BlossomGeneral.setFillColor(sf::Color(225, 100, 155));
 
-	sf::CircleShape BlossomOne(22.5f, 100);
-	BlossomOne.setFillColor(sf::Color(190, 75, 125));
-	BlossomOne.setPosition({ 82.5f, 90.f });
+	sf::CircleShape BlossomGeneral = Circle(35.5f, 100, { 88.f , 100.f }, sf::Color(225, 100, 155));
 
-	sf::CircleShape BlossomTwo(22.5f, 100);
-	BlossomTwo.setFillColor(sf::Color(190, 75, 125));
-	BlossomTwo.setPosition({ 125.f, 90.f });
+	//sf::CircleShape BlossomOne(22.5f, 100);
+	//BlossomOne.setFillColor(sf::Color(190, 75, 125));
+	//BlossomOne.setPosition({ 82.5f, 90.f });
 
-	sf::CircleShape BlossomTree(22.5f, 100);
-	BlossomTree.setFillColor(sf::Color(190, 75, 125));
-	BlossomTree.setPosition({ 80.f, 135.f });
+	sf::CircleShape BlossomOne =Circle(22.5f, 100, { 82.5f, 90.f }, sf::Color(190, 75, 125));
 
-	sf::CircleShape BlossomFoar(22.5f, 100);
-	BlossomFoar.setFillColor(sf::Color(190, 75, 125));
-	BlossomFoar.setPosition({ 125.f, 135.f });
+	//sf::CircleShape BlossomTwo(22.5f, 100);
+	//BlossomTwo.setFillColor(sf::Color(190, 75, 125));
+	//BlossomTwo.setPosition({ 125.f, 90.f });
 
-	sf::CircleShape SmallBlossomOne(12.5f, 100);
-	SmallBlossomOne.setFillColor(sf::Color(250, 175, 205));
-	SmallBlossomOne.setPosition({ 75.f, 120.f });
+	sf::CircleShape BlossomTwo = Circle(22.5f, 100, { 125.f, 90.f }, sf::Color(190, 75, 125));
 
-	sf::CircleShape SmallBlossomTwo(12.5f, 100);
-	SmallBlossomTwo.setFillColor(sf::Color(250, 175, 205));
-	SmallBlossomTwo.setPosition({ 150.f, 122.5f });
+	//sf::CircleShape BlossomTree(22.5f, 100);
+	//BlossomTree.setFillColor(sf::Color(190, 75, 125));
+	//BlossomTree.setPosition({ 80.f, 135.f });
 
-	sf::CircleShape SmallBlossomTree(12.5f, 100);
-	SmallBlossomTree.setFillColor(sf::Color(250, 175, 205));
-	SmallBlossomTree.setPosition({ 114.f, 87.5f });
+	sf::CircleShape BlossomTree = Circle(22.5f, 100, { 80.f, 135.f }, sf::Color(190, 75, 125));
 
-	sf::CircleShape BlossomLightOne(9.f, 100);
-	BlossomLightOne.setPosition({ 92.5f, 97.5f });
-	BlossomLightOne.setFillColor(sf::Color(250, 175, 205));
+	//sf::CircleShape BlossomFear(22.5f, 100);
+	//BlossomFear.setFillColor(sf::Color(190, 75, 125));
+	//BlossomFear.setPosition({ 125.f, 135.f });
 
-	sf::CircleShape BlossomLightTwo(9.f, 100);
-	BlossomLightTwo.setPosition({ 140.f, 122.5f });
-	BlossomLightTwo.setFillColor(sf::Color(255, 215, 230));
+	sf::CircleShape BlossomFear = Circle(22.5f, 100, { 125.f, 135.f }, sf::Color(190, 75, 125));
 
-	//
+	//sf::CircleShape SmallBlossomOne(12.5f, 100);
+	//SmallBlossomOne.setFillColor(sf::Color(250, 175, 205));
+	//SmallBlossomOne.setPosition({ 75.f, 120.f });
+
+	sf::CircleShape SmallBlossomOne = Circle(12.5f, 100, { 75.f,120.f }, sf::Color(250, 175, 205));
+
+	//sf::CircleShape SmallBlossomTwo(12.5f, 100);
+	//SmallBlossomTwo.setFillColor(sf::Color(250, 175, 205));
+	//SmallBlossomTwo.setPosition({ 150.f, 122.5f });
+	sf::CircleShape SmallBlossomTwo = Circle(12.5f, 100, { 150.f,122.5f }, sf::Color(250, 175, 205));
+			
+	//sf::CircleShape SmallBlossomTree(12.5f, 100);
+	//SmallBlossomTree.setFillColor(sf::Color(250, 175, 205));
+	//SmallBlossomTree.setPosition({ 114.f, 87.5f });
+
+	sf::CircleShape SmallBlossomTree = Circle(12.5f, 100, { 114.f, 87.5f }, sf::Color(250, 175, 205));
+
+
+	//sf::CircleShape BlossomLightOne(9.f, 100);
+	//BlossomLightOne.setPosition({ 92.5f, 97.5f });
+	//BlossomLightOne.setFillColor(sf::Color(250, 175, 205));
+
+	sf::CircleShape BlossomLightOne = Circle(9.f, 100,{92.5f, 97.5f }, sf::Color(250, 175, 205));
+	
+	//sf::CircleShape BlossomLightTwo(9.f, 100);
+	//BlossomLightTwo.setPosition({ 140.f, 122.5f });
+	//BlossomLightTwo.setFillColor(sf::Color(255, 215, 230));
+
+	sf::CircleShape	BlossomLightTwo = Circle(9.f, 100, { 140.f, 122.5f }, sf::Color(255, 215, 230));
+
 	sf::RectangleShape branchLeft({ 6.f, 42.5f });
 	branchLeft.setOrigin({ 6.f, 85.f });
 	branchLeft.setPosition({ 126.f, 195.f });
 	branchLeft.setRotation(sf::degrees(35.f));
 	branchLeft.setFillColor(sf::Color(95, 55, 65));
 
-	// Правая ветка
+	// 
 	sf::RectangleShape branchRight({ 6.f, 42.5f });
 	branchRight.setOrigin({ 6.f, 85.f });
 	branchRight.setPosition({ 126.f, 195.f });
@@ -248,24 +263,19 @@ int main() {
 	branchRight.setFillColor(sf::Color(95, 55, 65));
 
 
-	// Главный цикл приложения: обрабатывает события и перерисовывает окно.
 	while (window.isOpen()) {
-		// Обрабатываем все накопившиеся события SFML.
 		while (const std::optional event = window.pollEvent())
 		{
-			// Закрываем окно по запросу системного обработчика.
 			if (event->is<sf::Event::Closed>())
 			{
 				window.close();
 			}
 
-			// Обрабатываем только нажатия левой кнопки мыши.
 			if (const auto* mouse =
 				event->getIf<sf::Event::MouseButtonPressed>())
 			{
 				if (mouse->button == sf::Mouse::Button::Left)
 				{
-					// Выводим координаты курсора в окне консоли.
 					std::cout << "X: " << mouse->position.x
 						<< " Y: " << mouse->position.y << std::endl;
 					//branchRight.setPosition({
@@ -277,11 +287,11 @@ int main() {
 		}
 		
 
-		// Очищаем буфер кадра и устанавливаем ночной цвет фона.
+		
 		scene.clear(sf::Color(15, 20, 45));
 
 		scene.draw(GanzBerg);
-		// Рисуем объекты в порядке от дальнего фона к переднему плану.
+		
 		scene.draw(moon);
 		scene.draw(halbmoon);
 
@@ -295,11 +305,10 @@ int main() {
 		scene.draw(branchRight);
 
 		scene.draw(BlossomGeneral);
-		scene.draw(BlossomEins);
 		scene.draw(BlossomOne);
 		scene.draw(BlossomTwo);
 		scene.draw(BlossomTree);
-		scene.draw(BlossomFoar);
+		scene.draw(BlossomFear);
 
 		scene.draw(SmallBlossomOne);
 		scene.draw(SmallBlossomTwo);
