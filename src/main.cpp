@@ -2,16 +2,19 @@
 #include<SFML/Graphics.hpp>//include SFML/Graphics
 #include<iostream>
 #include<cstddef>
+#include<vector>
 
 sf::VertexArray Mountain(sf::PrimitiveType::Triangles, 9); 
 sf::VertexArray GanzBerg(sf::PrimitiveType::Triangles, 27);
 sf::VertexArray MountainRange(sf::PrimitiveType::TriangleStrip, 24);
-sf::CircleShape CreateCircle(float radius, int points, sf::Vector2f position, sf::Color color) {
+sf::CircleShape CreateCircle(float radius, int points, sf::Vector2f position, sf::Color color) 
+{
 	sf::CircleShape circle(radius, points);
 	circle.setPosition(position);
 	circle.setFillColor(color);
 	return circle;
 }
+
 int main() {
 	sf::RenderWindow window
 	(
@@ -31,7 +34,7 @@ int main() {
 
 	sceneSprite.setScale({ 2.f, 2.f });
 	scene.setSmooth(false);
-
+	std::vector<sf::CircleShape> BlossomShapes{};
 	
 	for (std::size_t j = 0; j < GanzBerg.getVertexCount(); j++) {
 		float xvertexoffset = static_cast<float>(j / 3) * 60.f;
@@ -193,48 +196,54 @@ int main() {
 	//BlossomGeneral.setPosition({ 88.f,100.f });
 	//BlossomGeneral.setFillColor(sf::Color(225, 100, 155));
 
-	sf::CircleShape BlossomGeneral = CreateCircle(35.5f, 100, { 88.f , 100.f }, sf::Color(225, 100, 155));
+	sf::CircleShape BlossomGeneral = CreateCircle(35.5f, 100, {88.f , 100.f}, sf::Color(225, 100, 155));
+	BlossomShapes.push_back(BlossomGeneral);
 
 	//sf::CircleShape BlossomOne(22.5f, 100);
 	//BlossomOne.setFillColor(sf::Color(190, 75, 125));
 	//BlossomOne.setPosition({ 82.5f, 90.f });
 
 	sf::CircleShape BlossomOne = CreateCircle(22.5f, 100, { 82.5f, 90.f }, sf::Color(190, 75, 125));
-
+	BlossomShapes.push_back(BlossomOne);
 	//sf::CircleShape BlossomTwo(22.5f, 100);
 	//BlossomTwo.setFillColor(sf::Color(190, 75, 125));
 	//BlossomTwo.setPosition({ 125.f, 90.f });
 
 	sf::CircleShape BlossomTwo = CreateCircle(22.5f, 100, { 125.f, 90.f }, sf::Color(190, 75, 125));
+	BlossomShapes.push_back(BlossomTwo);
 
 	//sf::CircleShape BlossomTree(22.5f, 100);
 	//BlossomTree.setFillColor(sf::Color(190, 75, 125));
 	//BlossomTree.setPosition({ 80.f, 135.f });
 
 	sf::CircleShape BlossomTree = CreateCircle(22.5f, 100, { 80.f, 135.f }, sf::Color(190, 75, 125));
-
+	BlossomShapes.push_back(BlossomTree);
 	//sf::CircleShape BlossomFear(22.5f, 100);
 	//BlossomFear.setFillColor(sf::Color(190, 75, 125));
 	//BlossomFear.setPosition({ 125.f, 135.f });
 
 	sf::CircleShape BlossomFear = CreateCircle(22.5f, 100, { 125.f, 135.f }, sf::Color(190, 75, 125));
+	BlossomShapes.push_back(BlossomFear);
 
 	//sf::CircleShape SmallBlossomOne(12.5f, 100);
 	//SmallBlossomOne.setFillColor(sf::Color(250, 175, 205));
 	//SmallBlossomOne.setPosition({ 75.f, 120.f });
 
 	sf::CircleShape SmallBlossomOne = CreateCircle(12.5f, 100, { 75.f,120.f }, sf::Color(250, 175, 205));
+	BlossomShapes.push_back(SmallBlossomOne);
 
 	//sf::CircleShape SmallBlossomTwo(12.5f, 100);
 	//SmallBlossomTwo.setFillColor(sf::Color(250, 175, 205));
 	//SmallBlossomTwo.setPosition({ 150.f, 122.5f });
 	sf::CircleShape SmallBlossomTwo = CreateCircle(12.5f, 100, { 150.f,122.5f }, sf::Color(250, 175, 205));
-			
+	BlossomShapes.push_back(SmallBlossomTwo);
+
 	//sf::CircleShape SmallBlossomTree(12.5f, 100);
 	//SmallBlossomTree.setFillColor(sf::Color(250, 175, 205));
 	//SmallBlossomTree.setPosition({ 114.f, 87.5f });
 
 	sf::CircleShape SmallBlossomTree = CreateCircle(12.5f, 100, { 114.f, 87.5f }, sf::Color(250, 175, 205));
+	BlossomShapes.push_back(SmallBlossomTree);
 
 
 	//sf::CircleShape BlossomLightOne(9.f, 100);
@@ -242,13 +251,13 @@ int main() {
 	//BlossomLightOne.setFillColor(sf::Color(250, 175, 205));
 
 	sf::CircleShape BlossomLightOne = CreateCircle(9.f, 100,{92.5f, 97.5f }, sf::Color(250, 175, 205));
-	
+	BlossomShapes.push_back(BlossomLightOne);
 	//sf::CircleShape BlossomLightTwo(9.f, 100);
 	//BlossomLightTwo.setPosition({ 140.f, 122.5f });
 	//BlossomLightTwo.setFillColor(sf::Color(255, 215, 230));
 
 	sf::CircleShape	BlossomLightTwo = CreateCircle(9.f, 100, { 140.f, 122.5f }, sf::Color(255, 215, 230));
-
+	BlossomShapes.push_back(BlossomLightTwo);
 	sf::RectangleShape branchLeft({ 6.f, 42.5f });
 	branchLeft.setOrigin({ 6.f, 85.f });
 	branchLeft.setPosition({ 126.f, 195.f });
@@ -303,16 +312,19 @@ int main() {
 		scene.draw(treeTrunk);
 		scene.draw(branchLeft);
 		scene.draw(branchRight);
+		for (const auto& blossoms : BlossomShapes)
+		{
+			scene.draw(blossoms);
+		}
+		//scene.draw(BlossomGeneral);
+		//scene.draw(BlossomOne);
+		//scene.draw(BlossomTwo);
+		//scene.draw(BlossomTree);
+		//scene.draw(BlossomFear);
 
-		scene.draw(BlossomGeneral);
-		scene.draw(BlossomOne);
-		scene.draw(BlossomTwo);
-		scene.draw(BlossomTree);
-		scene.draw(BlossomFear);
-
-		scene.draw(SmallBlossomOne);
-		scene.draw(SmallBlossomTwo);
-		scene.draw(SmallBlossomTree);
+		//scene.draw(SmallBlossomOne);
+		//scene.draw(SmallBlossomTwo);
+		//scene.draw(SmallBlossomTree);
 
 		scene.draw(BlossomLightOne);
 		scene.draw(BlossomLightTwo);
