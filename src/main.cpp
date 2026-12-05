@@ -42,6 +42,12 @@ int main() {
 	sceneSprite.setScale({ 2.f, 2.f });
 	scene.setSmooth(false);
 
+	Petal petal = { // Lepestok 
+		CreateCircle(2.5f, 5, { 140.f, 70.f }, sf::Color::Magenta), //create circle
+		sf::Vector2f(2.f, 3.4f) //speed
+	};
+	
+
 	for (std::size_t j = 0; j < GanzBerg.getVertexCount(); j++) {
 		float xvertexoffset = static_cast<float>(j / 3) * 60.f;
 		if (j % 3 == 0) {
@@ -57,11 +63,8 @@ int main() {
 			GanzBerg[j].color = sf::Color(20, 40, 55);
 		}
 	}
-	std::vector<sf::CircleShape> BlossomShapes{};
-	
-
-	
 	//Create Moon
+	std::vector<sf::CircleShape> BlossomShapes{};	
 	sf::CircleShape moon = CreateCircle(17.5f, 100, { 420.f, 30.f }, sf::Color(225, 240, 190));
 	BlossomShapes.push_back(moon);
 
@@ -321,7 +324,7 @@ int main() {
 		{
 			scene.draw(blossom);	
 		}
-
+		scene.draw(petal.circleShape);
 		scene.display();
 		window.clear();
 		window.draw(sceneSprite);
