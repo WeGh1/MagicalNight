@@ -43,7 +43,7 @@ int main() {
 	scene.setSmooth(false);
 
 	Petal petal = { 
-		CreateCircle(2.5f, 5, { 140.f, 70.f }, sf::Color::Magenta), //create circle
+		CreateCircle(2.5f, 5, { 140.f, 160.f }, sf::Color::Magenta), //create circle
 		sf::Vector2f(2.f, 10.f) //speed
 	};
 	
@@ -63,9 +63,10 @@ int main() {
 			GanzBerg[j].color = sf::Color(20, 40, 55);
 		}
 	}
-	//Create Moon
+	//Create Vector of BlossomShapes
 	std::vector<sf::CircleShape> BlossomShapes{};	
-	sf::CircleShape moon = CreateCircle(17.5f, 100, { 420.f, 30.f }, sf::Color(225, 240, 190));
+	//Create Moon
+	sf::CircleShape moon = CreateCircle(17.5f, 180, { 420.f, 30.f }, sf::Color(225, 240, 190));
 	BlossomShapes.push_back(moon);
 
 
@@ -277,10 +278,17 @@ int main() {
 	branchRight.setPosition({ 126.f, 195.f });
 	branchRight.setRotation(sf::degrees(-35.f));
 	branchRight.setFillColor(sf::Color(95, 55, 65));
+
 	sf::Clock clock;
 	while (window.isOpen()) {
+
 		sf::Time time = clock.restart();
 		float sec = time.asSeconds();
+
+		float positionY = petal.circleShape.getPosition().y;
+		if (positionY > 208.f) {
+			petal.circleShape.setPosition({ 140.f, 160.f });
+		}
 
 		while (const std::optional event = window.pollEvent())
 		{
@@ -320,12 +328,12 @@ int main() {
 		scene.draw(treeTrunk);
 		scene.draw(branchLeft);
 		scene.draw(branchRight);
-		
+		scene.draw(petal.circleShape);
 		for (const auto& blossom : BlossomShapes)
 		{
 			scene.draw(blossom);	
 		}
-		scene.draw(petal.circleShape);
+		
 		scene.display();
 		window.clear();
 		window.draw(sceneSprite);
