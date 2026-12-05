@@ -54,6 +54,16 @@ int main() {
 		};
 			petals.push_back(petal);
 		}
+	for (int i = 0; i < 4; i++) {
+		float positionX = 95.f + static_cast<float>(i) * 20.f;
+		float positionY = 140.f;
+		Petal petal = {
+			CreateCircle(2.f, 5,{ positionX, positionY }, sf::Color::Magenta),
+			sf::Vector2f(0.f, 10.f),
+			sf::Vector2f(positionX, positionY)
+		};
+		petals.push_back(petal);
+	}
 	
 
 
@@ -299,8 +309,7 @@ int main() {
 			if (positionY > 208.f) {
 				petal.circleShape.setPosition(petal.StartPosition);
 			}
-	}
-		
+		}
 
 		while (const std::optional event = window.pollEvent())
 		{
