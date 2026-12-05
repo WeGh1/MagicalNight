@@ -7,6 +7,7 @@
 sf::VertexArray Mountain(sf::PrimitiveType::Triangles, 9); 
 sf::VertexArray GanzBerg(sf::PrimitiveType::Triangles, 27);
 sf::VertexArray MountainRange(sf::PrimitiveType::TriangleStrip, 24);
+
 sf::CircleShape CreateCircle(float radius, int points, sf::Vector2f position, sf::Color color) 
 {
 	sf::CircleShape circle(radius, points);
@@ -14,6 +15,12 @@ sf::CircleShape CreateCircle(float radius, int points, sf::Vector2f position, sf
 	circle.setFillColor(color);
 	return circle;
 }
+
+struct Petal
+{
+	sf::CircleShape circleShape;
+	sf::Vector2f speed;
+};
 
 int main() {
 	sf::RenderWindow window
@@ -34,22 +41,25 @@ int main() {
 
 	sceneSprite.setScale({ 2.f, 2.f });
 	scene.setSmooth(false);
-	std::vector<sf::CircleShape> BlossomShapes{};
-	
+
 	for (std::size_t j = 0; j < GanzBerg.getVertexCount(); j++) {
 		float xvertexoffset = static_cast<float>(j / 3) * 60.f;
 		if (j % 3 == 0) {
-			GanzBerg[j].position = {-30.f + xvertexoffset, 240.f };
+			GanzBerg[j].position = { -30.f + xvertexoffset, 240.f };
 			GanzBerg[j].color = sf::Color(25, 45, 40);
-		}else if (j % 3 == 1) {
+		}
+		else if (j % 3 == 1) {
 			GanzBerg[j].position = { 40.f + xvertexoffset, 120.f };
-			GanzBerg[j].color =sf::Color(65, 90, 75);
+			GanzBerg[j].color = sf::Color(65, 90, 75);
 		}
 		else {
 			GanzBerg[j].position = { 90.f + xvertexoffset, 240.f };
 			GanzBerg[j].color = sf::Color(20, 40, 55);
 		}
 	}
+	std::vector<sf::CircleShape> BlossomShapes{};
+	
+
 	
 	//Create Moon
 	sf::CircleShape moon = CreateCircle(17.5f, 100, { 420.f, 30.f }, sf::Color(225, 240, 190));
@@ -267,7 +277,6 @@ int main() {
 	branchRight.setRotation(sf::degrees(-35.f));
 	branchRight.setFillColor(sf::Color(95, 55, 65));
 
-	std::cout << BlossomShapes.size() << std::endl;
 	while (window.isOpen()) {
 		while (const std::optional event = window.pollEvent())
 		{
@@ -307,12 +316,10 @@ int main() {
 		scene.draw(treeTrunk);
 		scene.draw(branchLeft);
 		scene.draw(branchRight);
-		int i = 0;
+		
 		for (const auto& blossom : BlossomShapes)
 		{
-			scene.draw(blossom);
-			
-			
+			scene.draw(blossom);	
 		}
 
 		scene.display();
