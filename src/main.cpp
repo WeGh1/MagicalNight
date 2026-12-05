@@ -42,9 +42,9 @@ int main() {
 	sceneSprite.setScale({ 2.f, 2.f });
 	scene.setSmooth(false);
 
-	Petal petal = { // Lepestok 
+	Petal petal = { 
 		CreateCircle(2.5f, 5, { 140.f, 70.f }, sf::Color::Magenta), //create circle
-		sf::Vector2f(2.f, 3.4f) //speed
+		sf::Vector2f(2.f, 5.f) //speed
 	};
 	
 
@@ -182,8 +182,6 @@ int main() {
 		}
 	}
 
-	
-
 	sf::ConvexShape backhill;
 	backhill.setPointCount(7);
 	backhill.setFillColor(sf::Color(15, 75, 40));
@@ -279,11 +277,14 @@ int main() {
 	branchRight.setPosition({ 126.f, 195.f });
 	branchRight.setRotation(sf::degrees(-35.f));
 	branchRight.setFillColor(sf::Color(95, 55, 65));
-
+	sf::Clock clock;
 	while (window.isOpen()) {
+		sf::Time elapsed = clock.restart();
+		float sec = elapsed.asSeconds();
+
 		while (const std::optional event = window.pollEvent())
 		{
-			
+
 			if (event->is<sf::Event::Closed>())
 			{
 				window.close();
@@ -304,7 +305,7 @@ int main() {
 			}
 		}
 		
-
+		petal.circleShape.move(petal.speed * sec);
 		
 		scene.clear(sf::Color(15, 20, 45));
 
