@@ -20,6 +20,7 @@ struct Petal
 {
 	sf::CircleShape circleShape;
 	sf::Vector2f speed;
+	sf::Vector2f StartPosition;
 };
 
 int main() {
@@ -42,11 +43,19 @@ int main() {
 	sceneSprite.setScale({ 2.f, 2.f });
 	scene.setSmooth(false);
 
-	Petal petal = { 
-		CreateCircle(2.5f, 5, { 140.f, 160.f }, sf::Color::Magenta), //create circle
-		sf::Vector2f(2.f, 10.f) //speed
-	};
+	std::vector<Petal> petals;
 	
+	for (int i = 0; i < 3; i++) {
+		float positionX = 85.f + static_cast<float> (i) * 40.f;
+		Petal petal = { 
+			CreateCircle(2.f, 5,{ positionX, 160.f }, sf::Color::Magenta),
+			sf::Vector2f(0.f,10.f),
+			sf::Vector2f(positionX, 160.f)
+		};
+			petals.push_back(petal);
+		}
+	
+
 
 	for (std::size_t j = 0; j < GanzBerg.getVertexCount(); j++) {
 		float xvertexoffset = static_cast<float>(j / 3) * 60.f;
@@ -284,11 +293,14 @@ int main() {
 
 		sf::Time time = clock.restart();
 		float sec = time.asSeconds();
-
-		float positionY = petal.circleShape.getPosition().y;
-		if (positionY > 208.f) {
-			petal.circleShape.setPosition({ 140.f, 160.f });
-		}
+		for (auto& petal : petals) {
+			float positionX = petal.circleShape.getPosition().x;
+			float positionY = petal.circleShape.getPosition().y;
+			if (positionY > 208.f) {
+				petal.circleShape.setPosition(petal.StartPosition);
+			}
+	}
+		
 
 		while (const std::optional event = window.pollEvent())
 		{
@@ -313,8 +325,9 @@ int main() {
 			}
 		}
 		
-		petal.circleShape.move(petal.speed * sec);
-		
+		for (auto& petal : petals) {
+			petal.circleShape.move(petal.speed * sec);
+		}
 		scene.clear(sf::Color(15, 20, 45));
 
 		scene.draw(GanzBerg);
@@ -328,7 +341,9 @@ int main() {
 		scene.draw(treeTrunk);
 		scene.draw(branchLeft);
 		scene.draw(branchRight);
-		scene.draw(petal.circleShape);
+		for (const auto& petal : petals) {
+			scene.draw(petal.circleShape);
+		}
 		for (const auto& blossom : BlossomShapes)
 		{
 			scene.draw(blossom);	
