@@ -64,6 +64,30 @@ int main() {
 		};
 		petals.push_back(petal);
 	}
+	for (int i = 0; i < 4; i++) {
+		
+			if (i < 2){
+				float LeftPositionX = 85.f + static_cast<float>(i);
+				float PositionOneY = 140 + static_cast<float>(i) * 20.f;
+				Petal petal = {
+				CreateCircle(2.f, 5,{ LeftPositionX, PositionOneY }, sf::Color::Magenta),
+				sf::Vector2f(-4.f, 10.f),
+				sf::Vector2f(LeftPositionX, PositionOneY)
+			};
+			
+		petals.push_back(petal);
+		}
+			else {
+				float RightPositionX = 160.f + static_cast<float>(i - 2);
+				float PositionTwoY = 140 + static_cast<float>(i - 2) *20.f;
+					Petal petal = {
+						CreateCircle(2.f, 5,{ RightPositionX, PositionTwoY }, sf::Color::Magenta),
+						sf::Vector2f(5.f, 10.f),
+						sf::Vector2f(RightPositionX, PositionTwoY)
+					};
+					petals.push_back(petal);
+		}
+	}
 	
 
 
