@@ -23,6 +23,10 @@ struct Petal
 	sf::Vector2f StartPosition;
 };
 
+struct Star {
+	sf::CircleShape circleShape;
+};
+
 int main() {
 	sf::RenderWindow window
 	(
@@ -44,6 +48,25 @@ int main() {
 	scene.setSmooth(false);
 
 	std::vector<Petal> petals;
+	std::vector<Star> stars;
+
+	for (int i = 0; i < 20; i++) {
+		float positionX = 20.f + static_cast<float>(i) * 30.f;
+		float positionY = 20.f + static_cast<float>(i%2) * 30.f;
+		Star star = {
+			CreateCircle(1.f, 4, { positionX, positionY }, sf::Color::White)
+		};
+		stars.push_back(star);
+	}
+
+	for (int i = 0; i < 80; i++) {
+		float PositionX = 20.f + static_cast<float>(rand() % 480);
+		float PositionY = 20.f + static_cast<float>(rand() % 150);
+		Star star = {
+			CreateCircle(1.f, 4,{ PositionX, PositionY }, sf::Color::White)
+		};
+		stars.push_back(star);
+	}
 	
 	for (int i = 0; i < 3; i++) {
 		float positionX = 85.f + static_cast<float> (i) * 40.f;
@@ -252,59 +275,44 @@ int main() {
 	//BlossomGeneral.setPosition({ 88.f,100.f });
 	//BlossomGeneral.setFillColor(sf::Color(225, 100, 155));
 	//Create Blossom
-	sf::CircleShape BlossomGeneral = CreateCircle(35.5f, 100, {88.f , 100.f}, sf::Color(225, 100, 155));
+	sf::CircleShape BlossomGeneral = 
+		CreateCircle(35.5f, 100,
+			{88.f , 100.f},
+			sf::Color(225, 100, 155));
 	BlossomShapes.push_back(BlossomGeneral);
-	//sf::CircleShape BlossomOne(22.5f, 100);
-	//BlossomOne.setFillColor(sf::Color(190, 75, 125));
-	//BlossomOne.setPosition({ 82.5f, 90.f });
+	
 
 	sf::CircleShape BlossomOne = CreateCircle(22.5f, 100, { 82.5f, 90.f }, sf::Color(190, 75, 125));
 	BlossomShapes.push_back(BlossomOne);
-	//sf::CircleShape BlossomTwo(22.5f, 100);
-	//BlossomTwo.setFillColor(sf::Color(190, 75, 125));
-	//BlossomTwo.setPosition({ 125.f, 90.f });
+	
 
 	sf::CircleShape BlossomTwo = CreateCircle(22.5f, 100, { 125.f, 90.f }, sf::Color(190, 75, 125));
 	BlossomShapes.push_back(BlossomTwo);
-	//sf::CircleShape BlossomTree(22.5f, 100);
-	//BlossomTree.setFillColor(sf::Color(190, 75, 125));
-	//BlossomTree.setPosition({ 80.f, 135.f });
+;
 
 	sf::CircleShape BlossomTree = CreateCircle(22.5f, 100, { 80.f, 135.f }, sf::Color(190, 75, 125));
 	BlossomShapes.push_back(BlossomTree);
-	//sf::CircleShape BlossomFear(22.5f, 100);
-	//BlossomFear.setFillColor(sf::Color(190, 75, 125));
-	//BlossomFear.setPosition({ 125.f, 135.f });
+
 
 	sf::CircleShape BlossomFear = CreateCircle(22.5f, 100, { 125.f, 135.f }, sf::Color(190, 75, 125));
 	BlossomShapes.push_back(BlossomFear);
-	//sf::CircleShape SmallBlossomOne(12.5f, 100);
-	//SmallBlossomOne.setFillColor(sf::Color(250, 175, 205));
-	//SmallBlossomOne.setPosition({ 75.f, 120.f });
+
 
 	sf::CircleShape SmallBlossomOne = CreateCircle(12.5f, 100, { 75.f,120.f }, sf::Color(250, 175, 205));
 	BlossomShapes.push_back(SmallBlossomOne);
-	//sf::CircleShape SmallBlossomTwo(12.5f, 100);
-	//SmallBlossomTwo.setFillColor(sf::Color(250, 175, 205));
-	//SmallBlossomTwo.setPosition({ 150.f, 122.5f });
+
 
 	sf::CircleShape SmallBlossomTwo = CreateCircle(12.5f, 100, { 150.f,122.5f }, sf::Color(250, 175, 205));
 	BlossomShapes.push_back(SmallBlossomTwo);
-	//sf::CircleShape SmallBlossomTree(12.5f, 100);
-	//SmallBlossomTree.setFillColor(sf::Color(250, 175, 205));
-	//SmallBlossomTree.setPosition({ 114.f, 87.5f });
+
 
 	sf::CircleShape SmallBlossomTree = CreateCircle(12.5f, 100, { 114.f, 87.5f }, sf::Color(250, 175, 205));
 	BlossomShapes.push_back(SmallBlossomTree);
-	//sf::CircleShape BlossomLightOne(9.f, 100);
-	//BlossomLightOne.setPosition({ 92.5f, 97.5f });
-	//BlossomLightOne.setFillColor(sf::Color(250, 175, 205));
+
 
 	sf::CircleShape BlossomLightOne = CreateCircle(9.f, 100,{92.5f, 97.5f }, sf::Color(250, 175, 205));
 	BlossomShapes.push_back(BlossomLightOne);
-	//sf::CircleShape BlossomLightTwo(9.f, 100);
-	//BlossomLightTwo.setPosition({ 140.f, 122.5f });
-	//BlossomLightTwo.setFillColor(sf::Color(255, 215, 230));
+
 
 	sf::CircleShape	BlossomLightTwo = CreateCircle(9.f, 100, { 140.f, 122.5f }, sf::Color(255, 215, 230));
 	BlossomShapes.push_back(BlossomLightTwo);
@@ -362,7 +370,9 @@ int main() {
 			petal.circleShape.move(petal.speed * sec);
 		}
 		scene.clear(sf::Color(15, 20, 45));
-
+		for (const auto& star : stars) {
+			scene.draw(star.circleShape);
+		}
 		scene.draw(GanzBerg);
 		
 
@@ -377,6 +387,7 @@ int main() {
 		for (const auto& petal : petals) {
 			scene.draw(petal.circleShape);
 		}
+		
 		for (const auto& blossom : BlossomShapes)
 		{
 			scene.draw(blossom);	
