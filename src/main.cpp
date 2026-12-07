@@ -72,7 +72,7 @@ int main() {
 		float positionX = 85.f + static_cast<float> (i) * 40.f;
 		Petal petal = { 
 			CreateCircle(2.f, 5,{ positionX, 160.f }, sf::Color::Magenta),
-			sf::Vector2f(0.f,rand() % 30 + 1),
+			sf::Vector2f(0.f, 10.f + static_cast<float> (rand() % 21)),
 			sf::Vector2f(positionX, 160.f)
 		};
 			petals.push_back(petal);
@@ -82,7 +82,7 @@ int main() {
 		float positionY = 140.f;
 		Petal petal = {
 			CreateCircle(2.f, 5,{ positionX, positionY }, sf::Color::Magenta),
-			sf::Vector2f(0.f, rand() % 30 - 1),
+			sf::Vector2f(0.f, 10.f + static_cast<float>(rand() % 21 )),
 			sf::Vector2f(positionX, positionY)
 		};
 		petals.push_back(petal);
