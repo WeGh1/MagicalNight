@@ -72,7 +72,7 @@ int main() {
 		float positionX = 85.f + static_cast<float> (i) * 40.f;
 		Petal petal = { 
 			CreateCircle(2.f, 5,{ positionX, 160.f }, sf::Color::Magenta),
-			sf::Vector2f(0.f,10.f),
+			sf::Vector2f(0.f,rand() % 30 + 1),
 			sf::Vector2f(positionX, 160.f)
 		};
 			petals.push_back(petal);
@@ -82,7 +82,7 @@ int main() {
 		float positionY = 140.f;
 		Petal petal = {
 			CreateCircle(2.f, 5,{ positionX, positionY }, sf::Color::Magenta),
-			sf::Vector2f(0.f, 10.f),
+			sf::Vector2f(0.f, rand() % 30 - 1),
 			sf::Vector2f(positionX, positionY)
 		};
 		petals.push_back(petal);
@@ -142,9 +142,7 @@ int main() {
 
 
 	//Create Ground
-	sf::RectangleShape 
-		ground
-		({ 480.f, 60.f });
+	sf::RectangleShape ground ({ 480.f, 60.f });
 
 	ground.setPosition({ 0.f, 210.f });
 	ground.setFillColor(sf::Color(20.f, 35.f, 45.f));
@@ -316,6 +314,9 @@ int main() {
 
 	sf::CircleShape	BlossomLightTwo = CreateCircle(9.f, 100, { 140.f, 122.5f }, sf::Color(255, 215, 230));
 	BlossomShapes.push_back(BlossomLightTwo);
+
+	sf::CircleShape	BlossomLightTree = CreateCircle(9.f, 100, { 113.f, 160.5f }, sf::Color(255, 175, 205));
+	BlossomShapes.push_back(BlossomLightTree);
 
 	sf::RectangleShape branchLeft({ 6.f, 42.5f });
 	branchLeft.setOrigin({ 6.f, 85.f });
