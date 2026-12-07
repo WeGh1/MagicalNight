@@ -9,6 +9,8 @@ if(MSVC)
     add_compile_options(/utf-8)
 endif()
 
+set(SFML_BUILD_AUDIO ON CACHE BOOL "" FORCE)
+
 include(FetchContent)
 
 FetchContent_Declare(
