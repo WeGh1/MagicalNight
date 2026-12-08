@@ -1,14 +1,15 @@
 // Magical Night: animated scene for my sister's wedding anniversary
 #include<SFML/Graphics.hpp>//include SFML/Graphics
 #include<iostream>
-#include<cstddef>
+#include<cstddef> //size_t 
 #include<vector>
-#include<ctime>
+#include<ctime> // std::time(nullptr)
+#include<cstdlib> // std::rand(), std::srand()
+#include<cmath> 
 
-sf::VertexArray Mountain(sf::PrimitiveType::Triangles, 9); 
 sf::VertexArray GanzBerg(sf::PrimitiveType::Triangles, 27);
-sf::VertexArray MountainRange(sf::PrimitiveType::TriangleStrip, 24);
-
+sf::VertexArray MountainRange(sf::PrimitiveType::TriangleStrip, 24); // 156 - 190
+//Create //
 sf::CircleShape CreateCircle(float radius, int points, sf::Vector2f position, sf::Color color) 
 {
 	sf::CircleShape circle(radius, points);
@@ -26,11 +27,16 @@ struct Petal
 
 struct Star {
 	sf::CircleShape circleShape;
+	
+	float BaseRadius;
+	float pulseSpeed;
+	float pulseAmount;
+	
 };
 
 int main() {
-
-	srand(static_cast<unsigned int>(time(NULL)));
+	//Seed real time
+	std::srand( static_cast<unsigned int>(std::time(NULL) ) );
 
 	sf::RenderWindow window
 	(
@@ -39,14 +45,10 @@ int main() {
 		"Magical Night"
 	);
 
-	sf::RenderTexture 
-		scene({ 480, 270 });
+	sf::RenderTexture scene({ 480, 270 });
 
 	// way to Display the rendered texture inside our game window
-	sf::Sprite 
-		sceneSprite(
-			scene.getTexture()
-		);
+	sf::Sprite sceneSprite ( scene.getTexture() );
 
 	sceneSprite.setScale({ 2.f, 2.f });
 	scene.setSmooth(false);
@@ -55,38 +57,45 @@ int main() {
 	std::vector<Star> stars;
 
 	for (int i = 0; i < 20; i++) {
-		float positionX = 20.f + static_cast<float>(i) * 30.f;
-		float positionY = 20.f + static_cast<float>(i%2) * 30.f;
-		Star star = {
-			CreateCircle(1.f, 4, { positionX, positionY }, sf::Color::White)
-		};
+		float positionX = 20.f + static_cast<float>(i) * 20.f;
+		float positionY = 20.f + static_cast<float>(i % 2) * 30.f;
+		Star star;
+			star.circleShape = CreateCircle(1.f, 4, { positionX, positionY }, sf::Color::White);
+			star.BaseRadius = 1.5f;
+			star.pulseSpeed = 2.0f;
+			star.pulseAmount = 0.5f;
 		stars.push_back(star);
 	}
 
 	for (int i = 0; i < 80; i++) {
-		float PositionX = 20.f + static_cast<float>(rand() % 480);
-		float PositionY = 20.f + static_cast<float>(rand() % 150);
+		float PositionX = 20.f + static_cast<float>(std::rand() % 460);
+		float PositionY = 20.f + static_cast<float>(std::rand() % 120);
 		Star star = {
-			CreateCircle(1.f, 4,{ PositionX, PositionY }, sf::Color::White)
+			CreateCircle(1.f, 4,{ PositionX, PositionY }, sf::Color::White),
+			1.5f,
+			2.0f,
+			0.5f,
 		};
 		stars.push_back(star);
+		
 	}
 	
 	for (int i = 0; i < 3; i++) {
 		float positionX = 85.f + static_cast<float> (i) * 40.f;
 		Petal petal = { 
 			CreateCircle(2.f, 5,{ positionX, 160.f }, sf::Color::Magenta),
-			sf::Vector2f(0.f, 10.f + static_cast<float> (rand() % 21)),
+			sf::Vector2f(0.f, 10.f + static_cast<float> (std::rand() % 21)),
 			sf::Vector2f(positionX, 160.f)
 		};
 			petals.push_back(petal);
 		}
+
 	for (int i = 0; i < 4; i++) {
 		float positionX = 95.f + static_cast<float>(i) * 20.f;
 		float positionY = 140.f;
 		Petal petal = {
 			CreateCircle(2.f, 5,{ positionX, positionY }, sf::Color::Magenta),
-			sf::Vector2f(0.f, 10.f + static_cast<float>(rand() % 21 )),
+			sf::Vector2f(0.f, 10.f + static_cast<float>(std::rand() % 21 )),
 			sf::Vector2f(positionX, positionY)
 		};
 		petals.push_back(petal);
@@ -134,11 +143,11 @@ int main() {
 		}
 	}
 	//Create Vector of BlossomShapes
-	std::vector<sf::CircleShape> BlossomShapes{};	
+	std::vector<sf::CircleShape> BlossomShapes{};
+
 	//Create Moon
 	sf::CircleShape moon = CreateCircle(17.5f, 180, { 420.f, 30.f }, sf::Color(225, 240, 190));
 	BlossomShapes.push_back(moon);
-
 
 	//Create Halb Moon
 	sf::CircleShape halbmoon = CreateCircle(17.5f, 100, { 430.f, 25.f }, sf::Color(15, 20, 45));
@@ -149,61 +158,9 @@ int main() {
 	sf::RectangleShape ground ({ 480.f, 60.f });
 
 	ground.setPosition({ 0.f, 210.f });
-	ground.setFillColor(sf::Color(20.f, 35.f, 45.f));
+	ground.setFillColor(sf::Color(20.f, 35.f, 45.f));							 
 
-	sf::ConvexShape hill;
-	hill.setPointCount(7);
-	hill.setPoint(0, { 0.f, 120.f });
-	hill.setPoint(1, { 0.f, 85.f });
-
-	hill.setPoint(2, { 60.f, 45.f });
-
-	hill.setPoint(3, { 130.f, 15.f });
-
-	hill.setPoint(4, { 200.f, 55.f });
-	hill.setPoint(5, { 240.f, 85.f });
-	hill.setPoint(6, { 240.f, 120.f });
-
-	hill.setFillColor(sf::Color(25, 55, 45));
-	hill.setPosition({ 240.f, 115.f });
-
-	//sf::Vertex Mountain(sf::PrimitiveType::Triangles, 6);
-	sf::Vertex vertex;
-	vertex.position = { 250.f, 210.f };
-	vertex.color = sf::Color::Green;
-	Mountain[0] = vertex;
-
-	//Mountain[0].position = { 250.f, 210.f };
-	Mountain[1].position = { 300.f, 140.f };
-	Mountain[2].position = { 350.f, 210.f };
-
-	Mountain[3].position = { 330.f, 210.f };
-	Mountain[4].position = { 380.f, 160.f };
-	Mountain[5].position = { 430.f, 210.f };
-
-	Mountain[6].position = { 400.f, 210.f };
-	Mountain[7].position = { 470.f, 115.f };
-	Mountain[8].position = { 480.f, 210.f };
-
-	Mountain[0].color = sf::Color(25, 55, 45);
-	Mountain[1].color = sf::Color(65, 85, 75);
-	Mountain[2].color = sf::Color(25, 55, 45);
-
-	Mountain[3].color = sf::Color(25, 55, 45);
-	Mountain[4].color = sf::Color(65, 75, 75);
-	Mountain[5].color = sf::Color(25, 55, 45);
-
-	Mountain[6].color = sf::Color(25, 55, 45);
-	Mountain[7].color = sf::Color(85, 125, 85);
-	Mountain[8].color = sf::Color(25, 55, 45);
-								 
-	//Create ForwardHill
-	sf::CircleShape Forwardhill(90.f, 100.f);
-	Forwardhill.setPosition({ 240.f, 115.f });
-	Forwardhill.setScale({ 2.7f, 1.6f });
-	Forwardhill.setFillColor(sf::Color(35, 65, 65));
-
-	//TriangleStrip, 8
+	//TriangleStrip
 	MountainRange[0].position = { -20.f, 240.f };
 	MountainRange[1].position = { -20.f, 250.f };
 
@@ -251,24 +208,7 @@ int main() {
 		}
 	}
 
-	sf::ConvexShape backhill;
-	backhill.setPointCount(7);
-	backhill.setFillColor(sf::Color(15, 75, 40));
-	backhill.setPoint(0, {0.f, 120.f});
-	backhill.setPoint(1, {30.f, 90.f});
-	backhill.setPoint(2, {60.f, 75.f});
-	backhill.setPoint(3, {120.f, 55.f});
-	backhill.setPoint(4, {180.f, 75.f});
-	backhill.setPoint(5, {195.f, 90.f});
-	backhill.setPoint(6, { 220.f, 120.f });
-	backhill.setPosition({ 20.f, 90.f });
-	//Create BackHill
-	sf::CircleShape BackHill(100.f, 100);
-	BackHill.setPosition({ -100.f, 150.f });
-	BackHill.setScale({ 2.f, 0.7f });
-	BackHill.setFillColor(sf::Color(35, 65, 80));
-
-	//Create STVOL (treeTrunk)
+	//Create (treeTrunk)
 	sf::RectangleShape treeTrunk({ 12.f, 65.f });
 	treeTrunk.setPosition({ 120.f, 145.f });
 	treeTrunk.setFillColor(sf::Color(75, 48, 55));
@@ -279,8 +219,8 @@ int main() {
 	//Create Blossom
 	sf::CircleShape BlossomGeneral = 
 		CreateCircle(35.5f, 100,
-			{88.f , 100.f},
-			sf::Color(225, 100, 155));
+					{88.f , 100.f},
+				sf::Color(225, 100, 155));
 	BlossomShapes.push_back(BlossomGeneral);
 	
 
@@ -338,8 +278,24 @@ int main() {
 	sf::Clock clock;
 	while (window.isOpen()) {
 
-		sf::Time time = clock.restart();
+		sf::Time time = clock.restart(); // use for frame time calculation To prevent the petal from shifting, we reset the time value.
 		float sec = time.asSeconds();
+		static float totalTime = 0.f;
+		totalTime += sec; // we are gathering the elapsed time before the restart
+		
+		for (auto& star : stars) {
+
+			float pulse = std::sin(totalTime * star.pulseSpeed);
+
+			float radius = star.BaseRadius + pulse * star.pulseAmount;
+
+			star.circleShape.setRadius(radius);
+		}
+
+		for (auto& petal : petals) {
+			petal.circleShape.move(petal.speed * sec);
+		}
+
 		for (auto& petal : petals) {
 			float positionX = petal.circleShape.getPosition().x;
 			float positionY = petal.circleShape.getPosition().y;
@@ -356,39 +312,34 @@ int main() {
 				window.close();
 			}
 
-			if (const auto* mouse =
-				event->getIf<sf::Event::MouseButtonPressed>())
-			{
-				if (mouse->button == sf::Mouse::Button::Left)
-				{
-					std::cout << "X: " << mouse->position.x
+			if (const auto* mouse = event->getIf<sf::Event::MouseButtonPressed>()) {
+				if (mouse->button == sf::Mouse::Button::Left){
+
+					std::cout << "X: " << mouse->position.x << '/n'
 						<< " Y: " << mouse->position.y << std::endl;
-					//branchRight.setPosition({
-					//	static_cast<float>(mouse->position.x),
-					//	static_cast<float>(mouse->position.y)
-						//});
+
 				}
 			}
 		}
-		
-		for (auto& petal : petals) {
-			petal.circleShape.move(petal.speed * sec);
-		}
+
 		scene.clear(sf::Color(15, 20, 45));
+
 		for (const auto& star : stars) {
 			scene.draw(star.circleShape);
 		}
-		scene.draw(GanzBerg);
+
 		
 
-		//scene.draw(backhill);
-		//scene.draw(Mountain);
-		//scene.draw(MountainRange);
+        scene.draw(GanzBerg);
+
 		scene.draw(ground);
+
+		
 
 		scene.draw(treeTrunk);
 		scene.draw(branchLeft);
 		scene.draw(branchRight);
+
 		for (const auto& petal : petals) {
 			scene.draw(petal.circleShape);
 		}
