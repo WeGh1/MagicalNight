@@ -3,6 +3,7 @@
 #include<iostream>
 #include<cstddef>
 #include<vector>
+#include<ctime>
 
 sf::VertexArray Mountain(sf::PrimitiveType::Triangles, 9); 
 sf::VertexArray GanzBerg(sf::PrimitiveType::Triangles, 27);
@@ -28,6 +29,9 @@ struct Star {
 };
 
 int main() {
+
+	srand(static_cast<unsigned int>(time(NULL)));
+
 	sf::RenderWindow window
 	(
 		sf::VideoMode
