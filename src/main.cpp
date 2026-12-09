@@ -7,6 +7,7 @@
 #include<cstdlib> // std::rand(), std::srand()
 #include<cmath> 
 
+
 sf::VertexArray GanzBerg(sf::PrimitiveType::Triangles, 27);
 sf::VertexArray MountainRange(sf::PrimitiveType::TriangleStrip, 24); // 156 - 190
 //Create //
@@ -65,7 +66,7 @@ int main() {
 			star.BaseRadius = 1.5f;
 			star.pulseSpeed = 2.0f;
 			star.pulseAmount = 0.5f;
-			star.CirclePulse = CreateCircle(2.5f, 33, { positionX - 1.5f, positionY - 1.5f }, sf::Color(255, 255, 255, 23));
+			star.CirclePulse = CreateCircle(3.0f, 33, { positionX - 1.5f, positionY - 1.5f }, sf::Color(255, 255, 255, 23));
 			star.BasePulseRadius = star.CirclePulse.getRadius();
 			star.PulseAmountRadius = 1.0f;
 		stars.push_back(star);
@@ -78,11 +79,11 @@ int main() {
 		float PositionX = 20.f + static_cast<float>(std::rand() % 460);
 		float PositionY = 20.f + static_cast<float>(std::rand() % 120);
 		Star star = {
-			CreateCircle(1.f, 4,{ PositionX, PositionY }, sf::Color::White),
+			CreateCircle(1.5f, 4,{ PositionX, PositionY }, sf::Color::White),
 			1.5f,
 			2.0f,
 			0.5f,
-			CreateCircle(2.5f, 33,{ PositionX - 1.5f, PositionY - 1.5f }, sf::Color(255, 255, 255, 23)),
+			CreateCircle(3.0f, 33,{ PositionX - 1.5f, PositionY - 1.5f }, sf::Color(255, 255, 255, 23)),
 			2.5f,
 			1.0f
 		};
@@ -301,8 +302,10 @@ int main() {
 
 			star.circleShape.setRadius(radius);
 
-			float PulseRadius = star.BasePulseRadius + pulse * star.PulseAmountRadius;
-			star.CirclePulse.setRadius(PulseRadius);
+			//float PulseRadius = star.BasePulseRadius + pulse * star.PulseAmountRadius;
+			//star.CirclePulse.setRadius(PulseRadius);
+			float PulseUnit = 60.f + pulse * 25.f;
+			star.CirclePulse.setFillColor(sf::Color(255, 255, 255, static_cast<std::uint8_t>(PulseUnit)));
 		}
 
 		for (auto& petal : petals) {
