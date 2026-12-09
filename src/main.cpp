@@ -31,7 +31,9 @@ struct Star {
 	float BaseRadius;
 	float pulseSpeed;
 	float pulseAmount;
-	
+	sf::CircleShape CirclePulse;
+	float BasePulseRadius;
+	float PulseAmountRadius;
 };
 
 int main() {
@@ -59,10 +61,13 @@ int main() {
 		float positionX = 20.f + static_cast<float>(i) * 20.f;
 		float positionY = 20.f + static_cast<float>(i % 2) * 30.f;
 		Star star;
-			star.circleShape = CreateCircle(1.f, 4, { positionX, positionY }, sf::Color::White);
+			star.circleShape = CreateCircle(1.5f, 4, { positionX, positionY }, sf::Color::White);
 			star.BaseRadius = 1.5f;
 			star.pulseSpeed = 2.0f;
 			star.pulseAmount = 0.5f;
+			star.CirclePulse = CreateCircle(2.5f, 33, { positionX - 1.5f, positionY - 1.5f }, sf::Color(255, 255, 255, 23));
+			star.BasePulseRadius = star.CirclePulse.getRadius();
+			star.PulseAmountRadius = 1.0f;
 		stars.push_back(star);
 	}
 
@@ -77,6 +82,9 @@ int main() {
 			1.5f,
 			2.0f,
 			0.5f,
+			CreateCircle(2.5f, 33,{ PositionX - 1.5f, PositionY - 1.5f }, sf::Color(255, 255, 255, 23)),
+			2.5f,
+			1.0f
 		};
 		stars.push_back(star);
 		
@@ -292,6 +300,9 @@ int main() {
 			float radius = star.BaseRadius + pulse * star.pulseAmount;
 
 			star.circleShape.setRadius(radius);
+
+			float PulseRadius = star.BasePulseRadius + pulse * star.PulseAmountRadius;
+			star.CirclePulse.setRadius(PulseRadius);
 		}
 
 		for (auto& petal : petals) {
@@ -317,7 +328,7 @@ int main() {
 				if (mouse->button == sf::Mouse::Button::Left){
 
 					std::cout << "X: " << mouse->position.x << '\n'
-						<< " Y: " << mouse->position.y << std::endl;
+						<< "Y: " << mouse->position.y << std::endl;
 
 				}
 			}
@@ -326,7 +337,9 @@ int main() {
 		scene.clear(sf::Color(15, 20, 45));
 
 		for (const auto& star : stars) {
+			scene.draw(star.CirclePulse);
 			scene.draw(star.circleShape);
+			
 		}
 
 		
