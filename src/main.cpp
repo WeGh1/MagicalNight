@@ -315,7 +315,7 @@ int main() {
 			if (const auto* mouse = event->getIf<sf::Event::MouseButtonPressed>()) {
 				if (mouse->button == sf::Mouse::Button::Left){
 
-					std::cout << "X: " << mouse->position.x << '/n'
+					std::cout << "X: " << mouse->position.x << '\n'
 						<< " Y: " << mouse->position.y << std::endl;
 
 				}
