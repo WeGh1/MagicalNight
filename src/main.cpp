@@ -35,8 +35,7 @@ struct Star {
 };
 
 int main() {
-	//Seed real time
-	std::srand( static_cast<unsigned int>(std::time(NULL) ) );
+	
 
 	sf::RenderWindow window
 	(
@@ -66,6 +65,9 @@ int main() {
 			star.pulseAmount = 0.5f;
 		stars.push_back(star);
 	}
+
+//Seed real time
+	std::srand( static_cast<unsigned int>(std::time(NULL) ) );
 
 	for (int i = 0; i < 80; i++) {
 		float PositionX = 20.f + static_cast<float>(std::rand() % 460);
@@ -230,7 +232,7 @@ int main() {
 
 	sf::CircleShape BlossomTwo = CreateCircle(22.5f, 100, { 125.f, 90.f }, sf::Color(190, 75, 125));
 	BlossomShapes.push_back(BlossomTwo);
-;
+
 
 	sf::CircleShape BlossomTree = CreateCircle(22.5f, 100, { 80.f, 135.f }, sf::Color(190, 75, 125));
 	BlossomShapes.push_back(BlossomTree);
@@ -297,7 +299,6 @@ int main() {
 		}
 
 		for (auto& petal : petals) {
-			float positionX = petal.circleShape.getPosition().x;
 			float positionY = petal.circleShape.getPosition().y;
 			if (positionY > 208.f) {
 				petal.circleShape.setPosition(petal.StartPosition);
