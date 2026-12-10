@@ -26,6 +26,13 @@ struct Petal
 	sf::Vector2f StartPosition;
 };
 
+void updatePetal(Petal& petal, float deltaTime) {
+	petal.circleShape.move(petal.speed * deltaTime);
+	if (petal.circleShape.getPosition().y > 208.f) {
+		petal.circleShape.setPosition(petal.StartPosition);
+	}
+}
+
 struct Star {
 	sf::CircleShape circleShape;
 	
@@ -290,7 +297,7 @@ int main() {
 	while (window.isOpen()) {
 
 		sf::Time time = clock.restart(); // use for frame time calculation To prevent the petal from shifting, we reset the time value.
-		float sec = time.asSeconds();
+		float sec = time.asSeconds(); 
 		static float totalTime = 0.f;
 		totalTime += sec; // we are gathering the elapsed time before the restart
 		
@@ -309,15 +316,10 @@ int main() {
 		}
 
 		for (auto& petal : petals) {
-			petal.circleShape.move(petal.speed * sec);
+			updatePetal(petal, sec);
 		}
 
-		for (auto& petal : petals) {
-			float positionY = petal.circleShape.getPosition().y;
-			if (positionY > 208.f) {
-				petal.circleShape.setPosition(petal.StartPosition);
-			}
-		}
+
 
 		while (const std::optional event = window.pollEvent())
 		{
