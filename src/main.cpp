@@ -44,6 +44,39 @@ struct Star {
 	float PulseAmountRadius;
 };
 
+std::vector<Star> CreateStar(int starCount, float radius, int points, sf::Color color, float pulseSpeed, float pulseAmount, float centerPulseRadius, float pulseAmountRadius)
+{
+	std::vector<Star> stars;
+	for (int i = 0; i < starCount; i++) {
+		float positionX = 0.f;
+		float positionY = 0.f;
+
+		if (i < 20) {
+			positionX = 20.f + static_cast<float>(i) * 20.f;
+			positionY = 20.f + static_cast<float>(i % 2) * 30.f;
+		}
+		else {
+			positionX = 20.f + static_cast<float>(std::rand() % 460);
+			positionY = 20.f + static_cast<float>(std::rand() % 120);
+		}
+
+		sf::CircleShape starShape = CreateCircle(radius, points, { positionX, positionY }, color);
+		sf::CircleShape pulseShape = CreateCircle(radius, points, { positionX - radius, positionY - radius }, color);
+		Star star = {
+			starShape,
+			radius,
+			pulseSpeed,
+			pulseAmount,
+			CreateCircle(centerPulseRadius, 33,{ positionX - radius, positionY - radius }, sf::Color(255,255,255, 23)),
+			centerPulseRadius,
+			pulseAmountRadius
+		};
+		stars.push_back(star);
+	}
+	return stars;
+}
+
+
 int main() {
 	
 
@@ -63,40 +96,42 @@ int main() {
 	scene.setSmooth(false);
 
 	std::vector<Petal> petals;
-	std::vector<Star> stars;
+	//std::vector<Star> stars;
 
-	for (int i = 0; i < 20; i++) {
-		float positionX = 20.f + static_cast<float>(i) * 20.f;
-		float positionY = 20.f + static_cast<float>(i % 2) * 30.f;
-		Star star;
-			star.circleShape = CreateCircle(1.5f, 4, { positionX, positionY }, sf::Color::White);
-			star.BaseRadius = 1.5f;
-			star.pulseSpeed = 2.0f;
-			star.pulseAmount = 0.5f;
-			star.CirclePulse = CreateCircle(3.0f, 33, { positionX - 1.5f, positionY - 1.5f }, sf::Color(255, 255, 255, 23));
-			star.BasePulseRadius = star.CirclePulse.getRadius();
-			star.PulseAmountRadius = 1.0f;
-		stars.push_back(star);
-	}
+	//for (int i = 0; i < 20; i++) {
+	//	float positionX = 20.f + static_cast<float>(i) * 20.f;
+	//	float positionY = 20.f + static_cast<float>(i % 2) * 30.f;
+	//	Star star;
+	//		star.circleShape = CreateCircle(1.5f, 4, { positionX, positionY }, sf::Color::White);
+	//		star.BaseRadius = 1.5f;
+	//		star.pulseSpeed = 2.0f;
+	//	star.pulseAmount = 0.5f;
+	//		star.CirclePulse = CreateCircle(3.0f, 33, { positionX - 1.5f, positionY - 1.5f }, sf::Color(255, 255, 255, 23));
+	//		star.BasePulseRadius = star.CirclePulse.getRadius();
+	//		star.PulseAmountRadius = 1.0f;
+	//	stars.push_back(star);
+	//}
 
 //Seed real time
-	std::srand( static_cast<unsigned int>(std::time(NULL) ) );
+	std::srand(static_cast<unsigned int>(std::time(NULL)));
 
-	for (int i = 0; i < 80; i++) {
-		float PositionX = 20.f + static_cast<float>(std::rand() % 460);
-		float PositionY = 20.f + static_cast<float>(std::rand() % 120);
-		Star star = {
-			CreateCircle(1.5f, 4,{ PositionX, PositionY }, sf::Color::White),
-			1.5f,
-			2.0f,
-			0.5f,
-			CreateCircle(3.0f, 33,{ PositionX - 1.5f, PositionY - 1.5f }, sf::Color(255, 255, 255, 23)),
-			2.5f,
-			1.0f
-		};
-		stars.push_back(star);
-		
-	}
+	std::vector<Star> stars = CreateStar(100, 1.5f, 4, sf::Color::White, 2.0f, 0.5f, 2.5f, 1.0f);
+
+	//for (int i = 0; i < 80; i++) {
+	//	float PositionX = 20.f + static_cast<float>(std::rand() % 460);
+	//	float PositionY = 20.f + static_cast<float>(std::rand() % 120);
+	//	Star star = {
+	//		CreateCircle(1.5f, 4,{ PositionX, PositionY }, sf::Color::White),
+	//		1.5f,
+	//		2.0f,
+	//		0.5f,
+	//		CreateCircle(3.0f, 33,{ PositionX - 1.5f, PositionY - 1.5f }, sf::Color(255, 255, 255, 23)),
+	//		2.5f,
+	//		1.0f
+	//	};
+	//	stars.push_back(star);
+	//	
+//	}
 	
 	for (int i = 0; i < 3; i++) {
 		float positionX = 85.f + static_cast<float> (i) * 40.f;
