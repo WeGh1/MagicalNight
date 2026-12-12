@@ -42,14 +42,16 @@ struct Star {
 	sf::CircleShape CirclePulse;
 	float BasePulseRadius;
 	float PulseAmountRadius;
+	float phase;
 };
 
-std::vector<Star> CreateStar(int starCount, float radius, int points, sf::Color color, float pulseSpeed, float pulseAmount, float centerPulseRadius, float pulseAmountRadius)
+std::vector<Star> CreateStars(int starCount, float radius, int points, sf::Color color, float pulseSpeed, float pulseAmount, float centerPulseRadius, float pulseAmountRadius)
 {
 	std::vector<Star> stars;
 	for (int i = 0; i < starCount; i++) {
 		float positionX = 0.f;
 		float positionY = 0.f;
+		float phase = std::rand() % 629 / 100.f;
 
 		if (i < 20) {
 			positionX = 20.f + static_cast<float>(i) * 20.f;
@@ -69,7 +71,8 @@ std::vector<Star> CreateStar(int starCount, float radius, int points, sf::Color 
 			pulseAmount,
 			CreateCircle(centerPulseRadius, 33,{ positionX - radius, positionY - radius }, sf::Color(255,255,255, 23)),
 			centerPulseRadius,
-			pulseAmountRadius
+			pulseAmountRadius,
+			phase
 		};
 		stars.push_back(star);
 	}
@@ -115,7 +118,7 @@ int main() {
 //Seed real time
 	std::srand(static_cast<unsigned int>(std::time(NULL)));
 
-	std::vector<Star> stars = CreateStar(100, 1.5f, 4, sf::Color::White, 2.0f, 0.5f, 2.5f, 1.0f);
+	std::vector<Star> stars = CreateStars(100, 1.5f, 4, sf::Color::White, 2.0f, 0.5f, 2.5f, 1.0f);
 
 	//for (int i = 0; i < 80; i++) {
 	//	float PositionX = 20.f + static_cast<float>(std::rand() % 460);
@@ -126,7 +129,7 @@ int main() {
 	//		2.0f,
 	//		0.5f,
 	//		CreateCircle(3.0f, 33,{ PositionX - 1.5f, PositionY - 1.5f }, sf::Color(255, 255, 255, 23)),
-	//		2.5f,
+	//		3.0f,
 	//		1.0f
 	//	};
 	//	stars.push_back(star);
@@ -337,8 +340,10 @@ int main() {
 		totalTime += sec; // we are gathering the elapsed time before the restart
 		
 		for (auto& star : stars) {
+			
+			float fase = std::rand() % 628 / 100.f; // random phase between 0 and 2π 
 
-			float pulse = std::sin(totalTime * star.pulseSpeed);
+			float pulse = std::sin(totalTime * star.pulseSpeed + star.phase);
 
 			float radius = star.BaseRadius + pulse * star.pulseAmount;
 
