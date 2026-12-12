@@ -62,13 +62,12 @@ std::vector<Star> CreateStars(int starCount, float radius, int points, sf::Color
 		}
 
 		sf::CircleShape starShape = CreateCircle(radius, points, { positionX, positionY }, color);
-		sf::CircleShape pulseShape = CreateCircle(radius, points, { positionX - radius, positionY - radius }, color);
 		Star star = {
 			starShape,
 			radius,
 			pulseSpeed,
 			pulseAmount,
-			CreateCircle(centerPulseRadius, 33,{ positionX - radius, positionY - radius }, sf::Color(255,255,255, 23)),
+			CreateCircle(centerPulseRadius, 33,{ positionX + radius - centerPulseRadius, positionY + radius - centerPulseRadius }, sf::Color(255,255,255, 23)),
 			centerPulseRadius,
 			pulseAmountRadius,
 			phase
@@ -190,9 +189,6 @@ int main() {
 	treeTrunk.setPosition({ 120.f, 145.f });
 	treeTrunk.setFillColor(sf::Color(75, 48, 55));
 	
-	//sf::CircleShape BlossomGeneral(35.5f, 100);
-	//BlossomGeneral.setPosition({ 88.f,100.f });
-	//BlossomGeneral.setFillColor(sf::Color(225, 100, 155));
 	//Create Blossom
 	sf::CircleShape BlossomGeneral = 
 		CreateCircle(35.5f, 100,
@@ -261,17 +257,13 @@ int main() {
 		totalTime += sec; // we are gathering the elapsed time before the restart
 		
 		for (auto& star : stars) {
-			
-			 
 
 			float pulse = std::sin(totalTime * star.pulseSpeed + star.phase);
 
-			float radius = star.BaseRadius + pulse * star.pulseAmount;
+			//float radius = star.BaseRadius + pulse * star.pulseAmount;
 
-			star.circleShape.setRadius(radius);
+		//	star.circleShape.setRadius(radius);
 
-			//float PulseRadius = star.BasePulseRadius + pulse * star.PulseAmountRadius;
-			//star.CirclePulse.setRadius(PulseRadius);
 			float PulseUnit = 60.f + pulse * 25.f;
 			star.CirclePulse.setFillColor(sf::Color(255, 255, 255, static_cast<std::uint8_t>(PulseUnit)));
 		}
