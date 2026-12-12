@@ -9,7 +9,6 @@
 
 
 sf::VertexArray GanzBerg(sf::PrimitiveType::Triangles, 27);
-sf::VertexArray MountainRange(sf::PrimitiveType::TriangleStrip, 24); // 156 - 190
 //Create //
 sf::CircleShape CreateCircle(float radius, int points, sf::Vector2f position, sf::Color color) 
 {
@@ -51,7 +50,7 @@ std::vector<Star> CreateStars(int starCount, float radius, int points, sf::Color
 	for (int i = 0; i < starCount; i++) {
 		float positionX = 0.f;
 		float positionY = 0.f;
-		float phase = std::rand() % 629 / 100.f;
+		float phase = std::rand() % 629 / 100.f; // random phase between 0 and 2π 
 
 		if (i < 20) {
 			positionX = 20.f + static_cast<float>(i) * 20.f;
@@ -99,42 +98,12 @@ int main() {
 	scene.setSmooth(false);
 
 	std::vector<Petal> petals;
-	//std::vector<Star> stars;
 
-	//for (int i = 0; i < 20; i++) {
-	//	float positionX = 20.f + static_cast<float>(i) * 20.f;
-	//	float positionY = 20.f + static_cast<float>(i % 2) * 30.f;
-	//	Star star;
-	//		star.circleShape = CreateCircle(1.5f, 4, { positionX, positionY }, sf::Color::White);
-	//		star.BaseRadius = 1.5f;
-	//		star.pulseSpeed = 2.0f;
-	//	star.pulseAmount = 0.5f;
-	//		star.CirclePulse = CreateCircle(3.0f, 33, { positionX - 1.5f, positionY - 1.5f }, sf::Color(255, 255, 255, 23));
-	//		star.BasePulseRadius = star.CirclePulse.getRadius();
-	//		star.PulseAmountRadius = 1.0f;
-	//	stars.push_back(star);
-	//}
 
 //Seed real time
 	std::srand(static_cast<unsigned int>(std::time(NULL)));
 
 	std::vector<Star> stars = CreateStars(100, 1.5f, 4, sf::Color::White, 2.0f, 0.5f, 2.5f, 1.0f);
-
-	//for (int i = 0; i < 80; i++) {
-	//	float PositionX = 20.f + static_cast<float>(std::rand() % 460);
-	//	float PositionY = 20.f + static_cast<float>(std::rand() % 120);
-	//	Star star = {
-	//		CreateCircle(1.5f, 4,{ PositionX, PositionY }, sf::Color::White),
-	//		1.5f,
-	//		2.0f,
-	//		0.5f,
-	//		CreateCircle(3.0f, 33,{ PositionX - 1.5f, PositionY - 1.5f }, sf::Color(255, 255, 255, 23)),
-	//		3.0f,
-	//		1.0f
-	//	};
-	//	stars.push_back(star);
-	//	
-//	}
 	
 	for (int i = 0; i < 3; i++) {
 		float positionX = 85.f + static_cast<float> (i) * 40.f;
@@ -216,54 +185,6 @@ int main() {
 	ground.setPosition({ 0.f, 210.f });
 	ground.setFillColor(sf::Color(20.f, 35.f, 45.f));							 
 
-	//TriangleStrip
-	MountainRange[0].position = { -20.f, 240.f };
-	MountainRange[1].position = { -20.f, 250.f };
-
-	MountainRange[2].position = { 50.f, 120.f };
-	MountainRange[3].position = { 50.f, 260.f };
-
-	MountainRange[4].position = { 100.f, 200.f };
-	MountainRange[5].position = { 100.f, 260.f };
-
-	MountainRange[6].position = { 125.f, 200.f };
-	MountainRange[7].position = { 125.f, 260.f };
-
-	MountainRange[8].position = { 200.f, 85.f };
-	MountainRange[9].position = { 200.f, 250.f };
-
-	MountainRange[10].position = { 215.f, 120.f };
-	MountainRange[11].position = { 215.f, 260.f };
-
-	MountainRange[12].position = { 260.f, 155.f };
-	MountainRange[13].position = { 260.f, 260.f };
-
-	MountainRange[14].position = { 310.f, 65.f };
-	MountainRange[15].position = { 310.f, 260.f };
-
-	MountainRange[16].position = { 365.f, 140.f };
-	MountainRange[17].position = { 365.f, 260.f };
-
-	MountainRange[18].position = { 415.f, 85.f };
-	MountainRange[19].position = { 415.f, 260.f };
-
-	MountainRange[20].position = { 455.f, 130.f };
-	MountainRange[21].position = { 455.f, 260.f };
-
-	MountainRange[22].position = { 480.f, 95.f };
-	MountainRange[23].position = { 480.f, 260.f };
-	for (std::size_t i = 0; i < MountainRange.getVertexCount(); i++)
-	{
-		if (i % 2 == 0)
-		{
-			MountainRange[i].color = sf::Color(35, 90, 75);
-		} 
-		else
-		{
-			MountainRange[i].color = sf::Color(25, 45, 40);
-		}
-	}
-
 	//Create (treeTrunk)
 	sf::RectangleShape treeTrunk({ 12.f, 65.f });
 	treeTrunk.setPosition({ 120.f, 145.f });
@@ -341,7 +262,7 @@ int main() {
 		
 		for (auto& star : stars) {
 			
-			float fase = std::rand() % 628 / 100.f; // random phase between 0 and 2π 
+			 
 
 			float pulse = std::sin(totalTime * star.pulseSpeed + star.phase);
 
