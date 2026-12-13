@@ -253,20 +253,41 @@ int main() {
 	float mountainOffset = 0.f;
 
 	while (window.isOpen()) {
+		scene.clear(sf::Color(15, 20, 45));
 
 		sf::Time time = clock.restart(); // use for frame time calculation To prevent the petal from shifting, we reset the time value.
+		
 		float sec = time.asSeconds(); 
 		static float totalTime = 0.f;
 		totalTime += sec; // we are gathering the elapsed time before the restart
+		
+		for (const auto& star : stars) {
+			scene.draw(star.CirclePulse);
+			scene.draw(star.circleShape);
+			
+		}
+
+		// Update the mountain Offset
 		mountainOffset += sec * 10.f;
+		// Reset the mountain offset when it reaches 60.f for a cyclic effect
+		if (mountainOffset >= 60.f) {
+		mountainOffset = 0.f;
+		}
+		// Draw the mountain with the offset to create a scrolling effect 
 		sf::RenderStates states;
 		states.transform.translate({ mountainOffset, 0.f });
+		scene.draw(GanzBerg, states);
+		// Draw the mountain again with an offset -60.f to create seamless scrolling effect
+		sf::RenderStates states2;
+		states2.transform.translate({ mountainOffset - 60.f, 0.f });
+		scene.draw(GanzBerg, states2);
+
 		for (auto& star : stars) {
 
 			float pulse = std::sin(totalTime * star.pulseSpeed + star.phase);
 
-		//float radius = star.BaseRadius + pulse * star.pulseAmount;
-		//	star.circleShape.setRadius(radius);
+			//float radius = star.BaseRadius + pulse * star.pulseAmount;
+			//star.circleShape.setRadius(radius);
 
 			float PulseUnit = 60.f + pulse * 25.f;
 			star.CirclePulse.setFillColor(sf::Color(255, 255, 255, static_cast<std::uint8_t>(PulseUnit)));
@@ -275,8 +296,6 @@ int main() {
 		for (auto& petal : petals) {
 			updatePetal(petal, sec);
 		}
-
-
 
 		while (const std::optional event = window.pollEvent())
 		{
@@ -296,21 +315,10 @@ int main() {
 			}
 		}
 
-		scene.clear(sf::Color(15, 20, 45));
-
-		for (const auto& star : stars) {
-			scene.draw(star.CirclePulse);
-			scene.draw(star.circleShape);
-			
-		}
 
 		
-
-        scene.draw(GanzBerg, states);
 
 		scene.draw(ground);
-
-		
 
 		scene.draw(treeTrunk);
 		scene.draw(branchLeft);
