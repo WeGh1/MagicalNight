@@ -6,7 +6,6 @@
 #include<ctime> // std::time(nullptr)
 #include<cstdlib> // std::rand(), std::srand()
 #include<cmath>
-#include<print> // std::println
 
 sf::VertexArray GanzBerg(sf::PrimitiveType::Triangles, 27);
 sf::VertexArray GanzBerg2(sf::PrimitiveType::Triangles, 19);
@@ -193,34 +192,33 @@ int main() {
 	std::vector<sf::CircleShape> BlossomShapes{};
 
 	sf::Texture Moon = LoadTexture("Moon.png");
-	int frameWidth = Moon.getSize().x / 6;
-	int frameHeight = Moon.getSize().y;
+	int frameMoonWidth = Moon.getSize().x / 6;
+	int frameMoonHeight = Moon.getSize().y;
 	int frameIndex = 3;
 	sf::Sprite MoonSprite(Moon);
 	MoonSprite.setTextureRect(
-		sf::IntRect({ frameIndex * frameWidth, 0 },
-			{ frameWidth, frameHeight })
+		sf::IntRect({ frameIndex * frameMoonWidth, 0 },
+			{ frameMoonWidth, frameMoonHeight })
 	);
-	MoonSprite.setOrigin({ frameWidth / 2.f, frameHeight / 2.f });
+	MoonSprite.setOrigin({ frameMoonWidth / 2.f, frameMoonHeight / 2.f });
 	MoonSprite.setPosition({ 440.f, 40.f });
 	MoonSprite.setScale({ 0.5f,0.5f });
 
 	sf::Texture MoonGlowing = LoadTexture("simple glowing.png");
-	int FrameWidht = MoonGlowing.getSize().x;
-	int FrameHeight = MoonGlowing.getSize().y;
+	int frameGlowingWidht = MoonGlowing.getSize().x;
+	int frameGlowingHeight = MoonGlowing.getSize().y;
 	sf::Sprite MoonGlowingSprite(MoonGlowing);
-	MoonGlowingSprite.setOrigin({ FrameWidht / 2.f, FrameHeight / 2.f });
+	MoonGlowingSprite.setOrigin({ frameGlowingWidht / 2.f, frameGlowingHeight / 2.f });
 	MoonGlowingSprite.setPosition({ 440.f, 40.f });
 	MoonGlowingSprite.setScale({ 0.9f, 0.9f });
-	
-	//Create Moon
 
-	//sf::CircleShape moon = CreateCircle(17.5f, 180, { 420.f, 30.f }, sf::Color(225, 240, 190));
-	//BlossomShapes.push_back(moon);
-
-	//Create Halb Moon
-	//sf::CircleShape halbmoon = CreateCircle(17.5f, 100, { 430.f, 25.f }, sf::Color(15, 20, 45));
-	//BlossomShapes.push_back(halbmoon);
+	sf::Texture CherryBlossom = LoadTexture("cherry-blossom.png");
+	int frameCherryWidht = CherryBlossom.getSize().x;
+	int frameCherryHeight = CherryBlossom.getSize().y;
+	sf::Sprite CherryBlossomSprite(CherryBlossom);
+	CherryBlossomSprite.setOrigin({ frameCherryWidht / 2.f, frameCherryHeight / 2.f });
+	CherryBlossomSprite.setPosition({ 240.f, 135.f });
+	CherryBlossomSprite.setScale({ 2.2f, 2.2f });
 
 	//Create Ground
 	sf::RectangleShape ground ({ 480.f, 60.f });
@@ -336,9 +334,6 @@ int main() {
 		states2.transform.translate({ mountainOffset - mountainStep, 0.f });
 		scene.draw(GanzBerg, states2);
 
-		 
-
-		
 		
 		for (auto& star : stars) {
 
@@ -374,6 +369,8 @@ int main() {
 		}
 
 		scene.draw(ground);
+
+		scene.draw(CherryBlossomSprite);
 
 		scene.draw(treeTrunk);
 		scene.draw(branchLeft);
