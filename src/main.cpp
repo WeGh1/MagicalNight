@@ -251,6 +251,8 @@ int main() {
 	sf::Clock clock;
 
 	float mountainOffset = 0.f;
+	const float mountainSpeed = 10.f;
+	const float mountainStep = 60.f;
 
 	while (window.isOpen()) {
 		scene.clear(sf::Color(15, 20, 45));
@@ -268,9 +270,9 @@ int main() {
 		}
 
 		// Update the mountain Offset
-		mountainOffset += sec * 10.f;
+		mountainOffset += sec * mountainSpeed;
 		// Reset the mountain offset when it reaches 60.f for a cyclic effect
-		if (mountainOffset >= 60.f) {
+		if (mountainOffset >= mountainStep) {
 		mountainOffset = 0.f;
 		}
 		// Draw the mountain with the offset to create a scrolling effect 
@@ -279,7 +281,7 @@ int main() {
 		scene.draw(GanzBerg, states);
 		// Draw the mountain again with an offset -60.f to create seamless scrolling effect
 		sf::RenderStates states2;
-		states2.transform.translate({ mountainOffset - 60.f, 0.f });
+		states2.transform.translate({ mountainOffset - mountainStep, 0.f });
 		scene.draw(GanzBerg, states2);
 
 		for (auto& star : stars) {
