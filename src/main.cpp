@@ -149,15 +149,15 @@ int main() {
 		float xvertexoffset = static_cast<float>(j / 3) * 60.f;
 		if (j % 3 == 0) {
 			GanzBerg[j].position = { -30.f + xvertexoffset, 240.f };
-			GanzBerg[j].color = sf::Color(25, 45, 40);
+			GanzBerg[j].color = sf::Color(14, 29, 32);
 		}
 		else if (j % 3 == 1) {
 			GanzBerg[j].position = { 40.f + xvertexoffset, 120.f };
-			GanzBerg[j].color = sf::Color(65, 90, 75);
+			GanzBerg[j].color = sf::Color(20, 41, 43);
 		}
 		else {
 			GanzBerg[j].position = { 90.f + xvertexoffset, 240.f };
-			GanzBerg[j].color = sf::Color(20, 40, 55);
+			GanzBerg[j].color = sf::Color(16, 32, 35);
 		}
 	}
 	
@@ -165,16 +165,16 @@ int main() {
 		float xvertexoffset = static_cast<float>(i / 3) * 90.f;
 		if (i % 3 == 0) {
 			GanzBerg2[i].position = { -50.f + xvertexoffset, 240.f };
-			GanzBerg2[i].color = sf::Color(30, 80, 40);
+			GanzBerg2[i].color = sf::Color(20, 28, 52);
 		}
 		else if (i % 3 == 1) {
 
 			GanzBerg2[i].position = { 50.f + xvertexoffset, 80.f };
-			GanzBerg2[i].color = sf::Color(58, 100, 115);
+			GanzBerg2[i].color = sf::Color(27, 39, 69);
 		}
 		else {
 			GanzBerg2[i].position = { 140.f + xvertexoffset, 240.f };
-			GanzBerg2[i].color = sf::Color(30, 80, 55);
+			GanzBerg2[i].color = sf::Color(22, 31, 56);
 		}
 	}
 
