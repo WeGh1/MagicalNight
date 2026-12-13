@@ -100,34 +100,34 @@ int main() {
 	sf::RenderTexture scene({ 480, 270 });
 
 	// way to Display the rendered texture inside our game window
-	sf::Sprite sceneSprite ( scene.getTexture() );
+	sf::Sprite sceneSprite(scene.getTexture());
 
 	sceneSprite.setScale({ 2.f, 2.f });
 	scene.setSmooth(false);
 
 	std::vector<Petal> petals;
 
-//Seed real time
+	//Seed real time
 	std::srand(static_cast<unsigned int>(std::time(NULL)));
 
 	std::vector<Star> stars = CreateStars(100, 1.5f, 4, sf::Color::White, 2.0f, 0.5f, 2.5f, 1.0f);
-	
+
 	for (int i = 0; i < 3; i++) {
-		float positionX = 85.f + static_cast<float> (i) * 40.f;
-		Petal petal = { 
+		float positionX = 85.f + static_cast<float>(i) * 40.f;
+		Petal petal = {
 			CreateCircle(2.f, 5,{ positionX, 160.f }, sf::Color::Magenta),
-			sf::Vector2f(0.f, 10.f + static_cast<float> (std::rand() % 21)),
+			sf::Vector2f(0.f, 10.f + static_cast<float>(std::rand() % 21)),
 			sf::Vector2f(positionX, 160.f)
 		};
-			petals.push_back(petal);
-		}
+		petals.push_back(petal);
+	}
 
 	for (int i = 0; i < 4; i++) {
 		float positionX = 95.f + static_cast<float>(i) * 20.f;
 		float positionY = 140.f;
 		Petal petal = {
 			CreateCircle(2.f, 5,{ positionX, positionY }, sf::Color::Magenta),
-			sf::Vector2f(0.f, 10.f + static_cast<float>(std::rand() % 21 )),
+			sf::Vector2f(0.f, 10.f + static_cast<float>(std::rand() % 21)),
 			sf::Vector2f(positionX, positionY)
 		};
 		petals.push_back(petal);
@@ -171,7 +171,7 @@ int main() {
 			GanzBerg[j].color = sf::Color(16, 32, 35);
 		}
 	}
-	
+
 	for (std::size_t i = 0; i < GanzBerg2.getVertexCount(); i++) {
 		float xvertexoffset = static_cast<float>(i / 3) * 90.f;
 		if (i % 3 == 0) {
@@ -191,20 +191,28 @@ int main() {
 
 	//Create Vector of BlossomShapes and MoonShapes
 	std::vector<sf::CircleShape> BlossomShapes{};
-	  
+
 	sf::Texture Moon = LoadTexture("Moon.png");
 	int frameWidth = Moon.getSize().x / 6;
 	int frameHeight = Moon.getSize().y;
 	int frameIndex = 3;
 	sf::Sprite MoonSprite(Moon);
 	MoonSprite.setTextureRect(
-		sf::IntRect({frameIndex * frameWidth, 0 },
-		{ frameWidth, frameHeight })
+		sf::IntRect({ frameIndex * frameWidth, 0 },
+			{ frameWidth, frameHeight })
 	);
 	MoonSprite.setOrigin({ frameWidth / 2.f, frameHeight / 2.f });
 	MoonSprite.setPosition({ 440.f, 40.f });
 	MoonSprite.setScale({ 0.5f,0.5f });
 
+	sf::Texture MoonGlowing = LoadTexture("simple glowing.png");
+	int FrameWidht = MoonGlowing.getSize().x;
+	int FrameHeight = MoonGlowing.getSize().y;
+	sf::Sprite MoonGlowingSprite(MoonGlowing);
+	MoonGlowingSprite.setOrigin({ FrameWidht / 2.f, FrameHeight / 2.f });
+	MoonGlowingSprite.setPosition({ 440.f, 40.f });
+	MoonGlowingSprite.setScale({ 0.9f, 0.9f });
+	
 	//Create Moon
 
 	//sf::CircleShape moon = CreateCircle(17.5f, 180, { 420.f, 30.f }, sf::Color(225, 240, 190));
@@ -294,7 +302,7 @@ int main() {
 			scene.draw(star.circleShape);
 			
 		}
-		
+		scene.draw(MoonGlowingSprite);
 		scene.draw(MoonSprite);
 
 		// Update the mountain Offset
