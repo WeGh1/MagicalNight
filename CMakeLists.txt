@@ -31,3 +31,8 @@ target_link_libraries(MagicalNight PRIVATE
     SFML::System
     SFML::Audio
 )
+
+add_custom_command(TARGET MagicalNight POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/assets
+        $<TARGET_FILE_DIR:MagicalNight>/assets)
