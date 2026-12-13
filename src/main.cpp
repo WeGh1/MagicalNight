@@ -8,7 +8,7 @@
 #include<cmath> 
 
 sf::VertexArray GanzBerg(sf::PrimitiveType::Triangles, 27);
-sf::VertexArray GanzBerg2(sf::PrimitiveType::Triangles, 39);
+sf::VertexArray GanzBerg2(sf::PrimitiveType::Triangles, 19);
 //Create //
 sf::CircleShape CreateCircle(float radius, int points, sf::Vector2f position, sf::Color color) 
 {
@@ -123,7 +123,6 @@ int main() {
 	}
 
 	for (int i = 0; i < 4; i++) {
-
 		if (i < 2) {
 			float LeftPositionX = 85.f + static_cast<float>(i);
 			float PositionOneY = 140 + static_cast<float>(i) * 20.f;
@@ -132,7 +131,6 @@ int main() {
 			sf::Vector2f(-4.f, 10.f),
 			sf::Vector2f(LeftPositionX, PositionOneY)
 			};
-
 			petals.push_back(petal);
 		}
 		else {
