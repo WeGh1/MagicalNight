@@ -249,19 +249,23 @@ int main() {
 	branchRight.setFillColor(sf::Color(95, 55, 65));
 
 	sf::Clock clock;
+
+	float mountainOffset = 0.f;
+
 	while (window.isOpen()) {
 
 		sf::Time time = clock.restart(); // use for frame time calculation To prevent the petal from shifting, we reset the time value.
 		float sec = time.asSeconds(); 
 		static float totalTime = 0.f;
 		totalTime += sec; // we are gathering the elapsed time before the restart
-		
+		mountainOffset += sec * 10.f;
+		sf::RenderStates states;
+		states.transform.translate({ mountainOffset, 0.f });
 		for (auto& star : stars) {
 
 			float pulse = std::sin(totalTime * star.pulseSpeed + star.phase);
 
-			//float radius = star.BaseRadius + pulse * star.pulseAmount;
-
+		//float radius = star.BaseRadius + pulse * star.pulseAmount;
 		//	star.circleShape.setRadius(radius);
 
 			float PulseUnit = 60.f + pulse * 25.f;
@@ -302,7 +306,7 @@ int main() {
 
 		
 
-        scene.draw(GanzBerg);
+        scene.draw(GanzBerg, states);
 
 		scene.draw(ground);
 
