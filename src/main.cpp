@@ -81,6 +81,7 @@ std::vector<Star> CreateStars(int starCount, float radius, int points, sf::Color
 // create a function to load a texture from a file and return it
 sf::Texture LoadTexture(const std::string& filename) {
 	sf::Texture texture;
+	texture.setSmooth(false);
 	if (!texture.loadFromFile("assets/" + filename)) {
 		std::cout << "Failed to load File: " << filename << std::endl;
 	}
@@ -191,9 +192,19 @@ int main() {
 	//Create Vector of BlossomShapes and MoonShapes
 	std::vector<sf::CircleShape> BlossomShapes{};
 	  
-	
+	sf::Texture Moon = LoadTexture("Moon.png");
+	int frameWidth = Moon.getSize().x / 6;
+	int frameHeight = Moon.getSize().y;
+	int frameIndex = 3;
+	sf::Sprite MoonSprite(Moon);
+	MoonSprite.setTextureRect(
+		sf::IntRect({frameIndex * frameWidth, 0 },
+		{ frameWidth, frameHeight })
+	);
+	MoonSprite.setOrigin({ frameWidth / 2.f, frameHeight / 2.f });
+	MoonSprite.setPosition({ 440.f, 40.f });
+	MoonSprite.setScale({ 0.5f,0.5f });
 
-	
 	//Create Moon
 
 	//sf::CircleShape moon = CreateCircle(17.5f, 180, { 420.f, 30.f }, sf::Color(225, 240, 190));
@@ -283,6 +294,8 @@ int main() {
 			scene.draw(star.circleShape);
 			
 		}
+		
+		scene.draw(MoonSprite);
 
 		// Update the mountain Offset
 		mountainOffset += sec * mountainSpeed;
@@ -296,6 +309,14 @@ int main() {
 		if (mountainOffset2 >= mountainStep2){
 			mountainOffset2 = 0.f;
 		}
+		
+		sf::RenderStates states3;
+		states3.transform.translate({ mountainOffset2, 0.f });
+		scene.draw(GanzBerg2, states3);
+
+		sf::RenderStates states4;
+		states4.transform.translate({ mountainOffset2 - mountainStep2, 0.f });
+		scene.draw(GanzBerg2, states4);
 
 		// Draw the mountain with the offset to create a scrolling effect
 		sf::RenderStates states;
@@ -307,13 +328,7 @@ int main() {
 		states2.transform.translate({ mountainOffset - mountainStep, 0.f });
 		scene.draw(GanzBerg, states2);
 
-		sf::RenderStates states3;
-		states3.transform.translate({ mountainOffset2, 0.f });
-		scene.draw(GanzBerg2, states3);
-
-		sf::RenderStates states4;
-		states4.transform.translate({ mountainOffset2 - mountainStep2, 0.f });
-		scene.draw(GanzBerg2, states4); 
+		 
 
 		
 		
