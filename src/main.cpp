@@ -7,8 +7,8 @@
 #include<cstdlib> // std::rand(), std::srand()
 #include<cmath> 
 
-
 sf::VertexArray GanzBerg(sf::PrimitiveType::Triangles, 27);
+sf::VertexArray GanzBerg2(sf::PrimitiveType::Triangles, 39);
 //Create //
 sf::CircleShape CreateCircle(float radius, int points, sf::Vector2f position, sf::Color color) 
 {
@@ -77,9 +77,7 @@ std::vector<Star> CreateStars(int starCount, float radius, int points, sf::Color
 	return stars;
 }
 
-
 int main() {
-	
 
 	sf::RenderWindow window
 	(
@@ -97,7 +95,6 @@ int main() {
 	scene.setSmooth(false);
 
 	std::vector<Petal> petals;
-
 
 //Seed real time
 	std::srand(static_cast<unsigned int>(std::time(NULL)));
@@ -124,32 +121,31 @@ int main() {
 		};
 		petals.push_back(petal);
 	}
+
 	for (int i = 0; i < 4; i++) {
-		
-			if (i < 2){
-				float LeftPositionX = 85.f + static_cast<float>(i);
-				float PositionOneY = 140 + static_cast<float>(i) * 20.f;
-				Petal petal = {
-				CreateCircle(2.f, 5,{ LeftPositionX, PositionOneY }, sf::Color::Magenta),
-				sf::Vector2f(-4.f, 10.f),
-				sf::Vector2f(LeftPositionX, PositionOneY)
+
+		if (i < 2) {
+			float LeftPositionX = 85.f + static_cast<float>(i);
+			float PositionOneY = 140 + static_cast<float>(i) * 20.f;
+			Petal petal = {
+			CreateCircle(2.f, 5,{ LeftPositionX, PositionOneY }, sf::Color::Magenta),
+			sf::Vector2f(-4.f, 10.f),
+			sf::Vector2f(LeftPositionX, PositionOneY)
 			};
-			
-		petals.push_back(petal);
+
+			petals.push_back(petal);
 		}
-			else {
-				float RightPositionX = 160.f + static_cast<float>(i - 2);
-				float PositionTwoY = 140 + static_cast<float>(i - 2) *20.f;
-					Petal petal = {
-						CreateCircle(2.f, 5,{ RightPositionX, PositionTwoY }, sf::Color::Magenta),
-						sf::Vector2f(5.f, 10.f),
-						sf::Vector2f(RightPositionX, PositionTwoY)
-					};
-					petals.push_back(petal);
+		else {
+			float RightPositionX = 160.f + static_cast<float>(i - 2);
+			float PositionTwoY = 140 + static_cast<float>(i - 2) * 20.f;
+			Petal petal = {
+				CreateCircle(2.f, 5,{ RightPositionX, PositionTwoY }, sf::Color::Magenta),
+				sf::Vector2f(5.f, 10.f),
+				sf::Vector2f(RightPositionX, PositionTwoY)
+			};
+			petals.push_back(petal);
 		}
 	}
-	
-
 
 	for (std::size_t j = 0; j < GanzBerg.getVertexCount(); j++) {
 		float xvertexoffset = static_cast<float>(j / 3) * 60.f;
@@ -166,6 +162,24 @@ int main() {
 			GanzBerg[j].color = sf::Color(20, 40, 55);
 		}
 	}
+	
+	for (std::size_t i = 0; i < GanzBerg2.getVertexCount(); i++) {
+		float xvertexoffset = static_cast<float>(i / 3) * 90.f;
+		if (i % 3 == 0) {
+			GanzBerg2[i].position = { -50.f + xvertexoffset, 240.f };
+			GanzBerg2[i].color = sf::Color(30, 80, 40);
+		}
+		else if (i % 3 == 1) {
+
+			GanzBerg2[i].position = { 50.f + xvertexoffset, 80.f };
+			GanzBerg2[i].color = sf::Color(58, 100, 115);
+		}
+		else {
+			GanzBerg2[i].position = { 140.f + xvertexoffset, 240.f };
+			GanzBerg2[i].color = sf::Color(30, 80, 55);
+		}
+	}
+
 	//Create Vector of BlossomShapes
 	std::vector<sf::CircleShape> BlossomShapes{};
 
@@ -176,7 +190,6 @@ int main() {
 	//Create Halb Moon
 	sf::CircleShape halbmoon = CreateCircle(17.5f, 100, { 430.f, 25.f }, sf::Color(15, 20, 45));
 	BlossomShapes.push_back(halbmoon);
-
 
 	//Create Ground
 	sf::RectangleShape ground ({ 480.f, 60.f });
@@ -190,44 +203,32 @@ int main() {
 	treeTrunk.setFillColor(sf::Color(75, 48, 55));
 	
 	//Create Blossom
-	sf::CircleShape BlossomGeneral = 
-		CreateCircle(35.5f, 100,
-					{88.f , 100.f},
-				sf::Color(225, 100, 155));
-	BlossomShapes.push_back(BlossomGeneral);
-	
+	sf::CircleShape BlossomGeneral =  CreateCircle(35.5f, 100, {88.f , 100.f},sf::Color(225, 100, 155));
+	BlossomShapes.push_back(BlossomGeneral);	
 
 	sf::CircleShape BlossomOne = CreateCircle(22.5f, 100, { 82.5f, 90.f }, sf::Color(190, 75, 125));
-	BlossomShapes.push_back(BlossomOne);
-	
+	BlossomShapes.push_back(BlossomOne);	
 
 	sf::CircleShape BlossomTwo = CreateCircle(22.5f, 100, { 125.f, 90.f }, sf::Color(190, 75, 125));
 	BlossomShapes.push_back(BlossomTwo);
 
-
 	sf::CircleShape BlossomTree = CreateCircle(22.5f, 100, { 80.f, 135.f }, sf::Color(190, 75, 125));
 	BlossomShapes.push_back(BlossomTree);
-
 
 	sf::CircleShape BlossomFear = CreateCircle(22.5f, 100, { 125.f, 135.f }, sf::Color(190, 75, 125));
 	BlossomShapes.push_back(BlossomFear);
 
-
 	sf::CircleShape SmallBlossomOne = CreateCircle(12.5f, 100, { 75.f,120.f }, sf::Color(250, 175, 205));
 	BlossomShapes.push_back(SmallBlossomOne);
-
 
 	sf::CircleShape SmallBlossomTwo = CreateCircle(12.5f, 100, { 150.f,122.5f }, sf::Color(250, 175, 205));
 	BlossomShapes.push_back(SmallBlossomTwo);
 
-
 	sf::CircleShape SmallBlossomTree = CreateCircle(12.5f, 100, { 114.f, 87.5f }, sf::Color(250, 175, 205));
 	BlossomShapes.push_back(SmallBlossomTree);
 
-
 	sf::CircleShape BlossomLightOne = CreateCircle(9.f, 100,{92.5f, 97.5f }, sf::Color(250, 175, 205));
 	BlossomShapes.push_back(BlossomLightOne);
-
 
 	sf::CircleShape	BlossomLightTwo = CreateCircle(9.f, 100, { 140.f, 122.5f }, sf::Color(255, 215, 230));
 	BlossomShapes.push_back(BlossomLightTwo);
@@ -241,7 +242,6 @@ int main() {
 	branchLeft.setRotation(sf::degrees(35.f));
 	branchLeft.setFillColor(sf::Color(95, 55, 65));
 
-	// 
 	sf::RectangleShape branchRight({ 6.f, 42.5f });
 	branchRight.setOrigin({ 6.f, 85.f });
 	branchRight.setPosition({ 126.f, 195.f });
@@ -253,6 +253,9 @@ int main() {
 	float mountainOffset = 0.f;
 	const float mountainSpeed = 10.f;
 	const float mountainStep = 60.f;
+	float mountainOffset2 = 0.f;
+	const float mountainSpeed2 = 4.f;
+	const float mountainStep2 = 90.f;
 
 	while (window.isOpen()) {
 		scene.clear(sf::Color(15, 20, 45));
@@ -275,15 +278,31 @@ int main() {
 		if (mountainOffset >= mountainStep) {
 		mountainOffset = 0.f;
 		}
-		// Draw the mountain with the offset to create a scrolling effect 
+
+		mountainOffset2 += sec * mountainSpeed2;
+
+		if (mountainOffset2 >= mountainStep2){
+			mountainOffset2 = 0.f;
+		}
+
+		sf::RenderStates states3;
+		states3.transform.translate({ mountainOffset2, 0.f });
+		scene.draw(GanzBerg2, states3);
+
+		sf::RenderStates states4;
+		states4.transform.translate({ mountainOffset2 - mountainStep2, 0.f });
+		scene.draw(GanzBerg2, states4); 
+
+		// Draw the mountain with the offset to create a scrolling effect
 		sf::RenderStates states;
 		states.transform.translate({ mountainOffset, 0.f });
 		scene.draw(GanzBerg, states);
+
 		// Draw the mountain again with an offset -60.f to create seamless scrolling effect
 		sf::RenderStates states2;
 		states2.transform.translate({ mountainOffset - mountainStep, 0.f });
 		scene.draw(GanzBerg, states2);
-
+		
 		for (auto& star : stars) {
 
 			float pulse = std::sin(totalTime * star.pulseSpeed + star.phase);
@@ -316,9 +335,6 @@ int main() {
 				}
 			}
 		}
-
-
-		
 
 		scene.draw(ground);
 
