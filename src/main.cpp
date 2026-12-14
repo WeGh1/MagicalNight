@@ -188,8 +188,15 @@ int main() {
 		}
 	}
 
-	//Create Vector of BlossomShapes and MoonShapes
-	std::vector<sf::CircleShape> BlossomShapes{};
+	sf::Texture Rock = LoadTexture("Rock.png");
+	sf::Sprite RockSprite(Rock);
+	RockSprite.setPosition({ 390.f, 188.f });
+	RockSprite.setScale({ 0.2, 0.2 });
+	sf::Sprite Rock2Sprite(Rock);
+	Rock2Sprite.setPosition({ 340.f, 215.f });
+	Rock2Sprite.setScale({ -0.2f, 0.2f });
+
+
 
 	sf::Texture Moon = LoadTexture("Moon.png");
 	int frameMoonWidth = Moon.getSize().x / 6;
@@ -213,16 +220,16 @@ int main() {
 	MoonGlowingSprite.setScale({ 0.9f, 0.9f });
 
 	sf::Texture CherryBlossom = LoadTexture("cherry-blossom.png");
-	int frameCherryWidht = CherryBlossom.getSize().x;
+	int frameCherryWidht = CherryBlossom.getSize().x / 32;
 	int frameCherryHeight = CherryBlossom.getSize().y;
 	sf::Sprite CherryBlossomSprite(CherryBlossom);
+	CherryBlossomSprite.setTextureRect(sf::IntRect({ 0,0 }, { frameCherryWidht, frameGlowingHeight }));
 	CherryBlossomSprite.setOrigin({ frameCherryWidht / 2.f, frameCherryHeight / 2.f });
 	CherryBlossomSprite.setPosition({ 240.f, 135.f });
 	CherryBlossomSprite.setScale({ 2.2f, 2.2f });
 
 	//Create Ground
 	sf::RectangleShape ground ({ 480.f, 60.f });
-
 	ground.setPosition({ 0.f, 210.f });
 	ground.setFillColor(sf::Color(20.f, 35.f, 45.f));							 
 
@@ -230,7 +237,10 @@ int main() {
 	sf::RectangleShape treeTrunk({ 12.f, 65.f });
 	treeTrunk.setPosition({ 120.f, 145.f });
 	treeTrunk.setFillColor(sf::Color(75, 48, 55));
-	
+
+	//Create Vector of BlossomShapes and MoonShapes
+	std::vector<sf::CircleShape> BlossomShapes{};
+
 	//Create Blossom
 	sf::CircleShape BlossomGeneral =  CreateCircle(35.5f, 100, {88.f , 100.f},sf::Color(225, 100, 155));
 	BlossomShapes.push_back(BlossomGeneral);	
@@ -277,7 +287,8 @@ int main() {
 	branchRight.setRotation(sf::degrees(-35.f));
 	branchRight.setFillColor(sf::Color(95, 55, 65));
 
-	sf::Clock clock;
+	
+	
 
 	float mountainOffset = 0.f;
 	const float mountainSpeed = 10.f;
@@ -286,6 +297,11 @@ int main() {
 	const float mountainSpeed2 = 4.f;
 	const float mountainStep2 = 90.f;
 
+sf::Clock CherryClock;
+	int frame = 0;
+	const sf::Time frameTime = sf::milliseconds(120);
+
+sf::Clock clock;
 	while (window.isOpen()) {
 		scene.clear(sf::Color(15, 20, 45));
 
@@ -295,6 +311,8 @@ int main() {
 		static float totalTime = 0.f;
 		totalTime += sec; // we are gathering the elapsed time before the restart
 		
+		MoonSprite.rotate(sf::degrees(10.f * sec));
+
 		for (const auto& star : stars) {
 			scene.draw(star.CirclePulse);
 			scene.draw(star.circleShape);
@@ -302,6 +320,12 @@ int main() {
 		}
 		scene.draw(MoonGlowingSprite);
 		scene.draw(MoonSprite);
+		
+		if (CherryClock.getElapsedTime() >= frameTime) {
+			CherryClock.restart();
+			frame = (frame + 1) % 32;
+			CherryBlossomSprite.setTextureRect(sf::IntRect({ frame * frameCherryWidht ,0},{frameCherryWidht, frameGlowingHeight}));
+		}
 
 		// Update the mountain Offset
 		mountainOffset += sec * mountainSpeed;
@@ -369,6 +393,9 @@ int main() {
 		}
 
 		scene.draw(ground);
+
+		scene.draw(RockSprite);
+		scene.draw(Rock2Sprite);
 
 		scene.draw(CherryBlossomSprite);
 
