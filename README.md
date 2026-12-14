@@ -1,6 +1,7 @@
 # Magical Night
 ![Demo](assets/capture_1.gif)
 
+![Demo2](assets/capture_20214.gif)
 Magical Night is a work-in-progress 2D pixel-art project written in C++ using SFML 3.
 
 Originally created as a way to learn C++ and SFML, the project has grown into something more personal: a small animated world that I want to keep developing and improving over time. It started as a gift for my sister's 5th wedding anniversary, but I now see it as a long-term creative project.
