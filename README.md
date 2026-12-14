@@ -1,4 +1,5 @@
 # Magical Night
+![Demo](assets/capture_1.gif)
 
 Magical Night is a work-in-progress 2D pixel-art project written in C++ using SFML 3.
 
